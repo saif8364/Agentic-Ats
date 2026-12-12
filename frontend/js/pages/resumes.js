@@ -1,3 +1,4 @@
+import { deleteButton } from "../cleanup.js";
 import { api } from "../api.js";
 import {
   el,
@@ -10,8 +11,7 @@ import {
   notify,
   date,
 } from "../ui.js";
-export const filename = (r) =>
-  r.original_name || "resume-" + r.id.slice(0, 8) + "." + r.format;
+import { filename } from "../ui.js";
 export function uploader(onUploaded, toggleBusy = () => {}) {
   const input = el("input", {
     type: "file",
@@ -89,7 +89,7 @@ export function uploader(onUploaded, toggleBusy = () => {}) {
   };
   return zone;
 }
-export async function resumes(main, reload) {
+export async function resumes(main, reload, canDelete) {
   const { items } = await api("/resumes?limit=100");
   const zone = uploader(() => reload());
   main.append(
@@ -174,36 +174,7 @@ export async function resumes(main, reload) {
                       true,
                     )
                   : null,
-                button(
-                  "Erase",
-                  () => {
-                    const content = el(
-                      "div",
-                      {},
-                      el(
-                        "p",
-                        {},
-                        "Permanently erase this candidate’s documents and vectors. Existing workspace rankings will be invalidated.",
-                      ),
-                      button("Confirm erasure", async () => {
-                        try {
-                          await api(`/candidates/${r.candidate_id}`, {
-                            method: "DELETE",
-                          });
-                          document.querySelector("dialog").close();
-                          notify(
-                            "Erasure queued; candidate excluded from retrieval",
-                          );
-                          await reload();
-                        } catch (e) {
-                          notify(e.message);
-                        }
-                      }),
-                    );
-                    dialog("Erase candidate data", content);
-                  },
-                  true,
-                ),
+                canDelete ? deleteButton("candidates", r, reload) : null,
               ),
             ]),
           )

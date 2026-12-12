@@ -1,3 +1,4 @@
+import { selection, confirmation } from "../services/cleanup.js";
 import { z } from "zod";
 import { requirementsSchema } from "./jobs.js";
 import { weightsSchema } from "../ranking/score.js";
@@ -280,6 +281,18 @@ operation(
       properties: { reason: { type: "string", minLength: 5, maxLength: 2000 } },
     },
   },
+);
+operation(
+  "/cleanup/preview",
+  "post",
+  "Preview selected jobs, rankings, candidate files and pending proposals",
+  { body: z.toJSONSchema(selection, { io: "input" }) },
+);
+operation(
+  "/cleanup",
+  "post",
+  "Delete the previewed selection and queue file and vector erasure",
+  { body: z.toJSONSchema(confirmation, { io: "input" }) },
 );
 export const openapi = {
   openapi: "3.1.0",

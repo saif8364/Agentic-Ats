@@ -1,3 +1,4 @@
+import { deleteButton } from "../cleanup.js";
 import { api } from "../api.js";
 import {
   el,
@@ -67,7 +68,7 @@ function explanation(item, id) {
     el("p", { class: "muted" }, `Models: ${item.model_ids.join(", ")}`),
   );
 }
-export async function runs(main, reload, id) {
+export async function runs(main, reload, id, canDelete) {
   if (!id) {
     const { items } = await api("/runs?limit=100");
     main.append(
@@ -81,12 +82,12 @@ export async function runs(main, reload, id) {
         { class: "panel" },
         items.length
           ? table(
-              ["Job post", "Date", "Status", "Attempts"],
+              ["Job post", "Date", "Status", ...(canDelete ? ["Actions"] : [])],
               items.map((r) => [
                 el("a", { href: `#runs/${r.id}` }, r.job_title),
                 date(r.created_at),
                 badge(r.status),
-                r.attempts,
+                ...(canDelete ? [deleteButton("runs", r, reload)] : []),
               ]),
             )
           : empty(
@@ -119,6 +120,9 @@ export async function runs(main, reload, id) {
     el(
       "div",
       { class: "actions" },
+      canDelete
+        ? deleteButton("runs", run, () => (location.hash = "runs"))
+        : null,
       run.error_code ? el("span", { class: "error" }, run.error_code) : null,
       run.status === "failed"
         ? button("Retry run", async () => {

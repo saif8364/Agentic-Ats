@@ -98,3 +98,6 @@ export const date = (value) =>
     day: "numeric",
     year: "numeric",
   });
+
+export const filename = (r) =>
+  r.original_name || "resume-" + r.id.slice(0, 8) + "." + r.format;

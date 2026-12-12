@@ -149,7 +149,109 @@ describe.skipIf(!enabled)("real PostgreSQL API", () => {
       )
     ).rows[0].id;
     expect((await agent.get(`/api/v1/jobs/${foreign}`)).status).toBe(404);
-    await pool.query("DELETE FROM jobs WHERE id=$1", [foreign]);
+
+    const post = (path, body, auth = agent, token = csrf) =>
+      auth
+        .post("/api/v1/cleanup" + path)
+        .set("Origin", origin)
+        .set("X-CSRF-Token", token)
+        .send(body);
+    const selection = { jobs: [jobId] };
+    await workerLock.query("SELECT pg_advisory_unlock(hashtext($1))", [
+      workspace,
+    ]);
+    try {
+      expect(
+        (await post("/preview", selection, reviewAgent, reviewCsrf)).status,
+      ).toBe(403);
+      expect((await post("/preview", { jobs: [jobId, foreign] })).status).toBe(
+        404,
+      );
+      const result = await post("/preview", selection);
+      expect(result.status).toBe(200);
+      expect(result.body.jobs).toBe(1);
+      await pool.query("UPDATE jobs SET version=version+1 WHERE id=$1", [
+        jobId,
+      ]);
+      expect(
+        (await post("", { ...selection, token: result.body.token })).status,
+      ).toBe(409);
+      await pool.query("UPDATE jobs SET version=version-1 WHERE id=$1", [
+        jobId,
+      ]);
+    } finally {
+      await workerLock.query("SELECT pg_advisory_lock(hashtext($1))", [
+        workspace,
+      ]);
+      await pool.query("DELETE FROM jobs WHERE id=$1", [foreign]);
+    }
+  });
+
+  it("deletes only selected rankings and withdraws pending proposals without recording a decision", async () => {
+    const actor = (
+      await pool.query(
+        "SELECT id FROM users WHERE workspace_id=$1 AND role='recruiter'",
+        [workspace],
+      )
+    ).rows[0].id;
+    const candidate = (
+      await pool.query(
+        "INSERT INTO candidates(workspace_id,label) VALUES ($1,'Cleanup fixture') RETURNING id",
+        [workspace],
+      )
+    ).rows[0].id;
+    const run = (
+      await pool.query(
+        "INSERT INTO workflow_runs(workspace_id,job_id,created_by,job_snapshot) VALUES($1,$2,$3,'{}') RETURNING id",
+        [workspace, jobId, actor],
+      )
+    ).rows[0].id;
+    const proposal = (
+      await pool.query(
+        "INSERT INTO approvals(workspace_id,run_id,candidate_id,action,proposed_by,reason,ranking_version) VALUES($1,$2,$3,'shortlist',$4,'Synthetic cleanup test','test') RETURNING id",
+        [workspace, run, candidate, actor],
+      )
+    ).rows[0].id;
+    const post = (path, body) =>
+      agent
+        .post("/api/v1/cleanup" + path)
+        .set("Origin", origin)
+        .set("X-CSRF-Token", csrf)
+        .send(body);
+    await workerLock.query("SELECT pg_advisory_unlock(hashtext($1))", [
+      workspace,
+    ]);
+    try {
+      const selection = { runs: [run] };
+      expect((await post("", selection)).status).toBe(400);
+      const preview = await post("/preview", selection);
+      expect(preview.body).toMatchObject({
+        jobs: 0,
+        runs: 1,
+        pending: 1,
+        resumes: 0,
+      });
+      expect(
+        (await post("", { ...selection, token: preview.body.token })).status,
+      ).toBe(200);
+      expect((await agent.get("/api/v1/runs/" + run)).status).toBe(404);
+      expect((await agent.get("/api/v1/jobs/" + jobId)).status).toBe(200);
+      expect(
+        (await pool.query("SELECT id FROM approvals WHERE id=$1", [proposal]))
+          .rowCount,
+      ).toBe(0);
+      expect(
+        (
+          await pool.query("SELECT action FROM audit_logs WHERE entity_id=$1", [
+            proposal,
+          ])
+        ).rows,
+      ).toEqual([{ action: "approval.withdrawn" }]);
+    } finally {
+      await workerLock.query("SELECT pg_advisory_lock(hashtext($1))", [
+        workspace,
+      ]);
+    }
   });
   it("rejects reviewer mutation and invalid weights", async () => {
     expect(

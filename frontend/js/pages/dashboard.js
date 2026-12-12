@@ -1,18 +1,11 @@
-import { api } from "../api.js";
-import { el, button, notify, date, badge, empty } from "../ui.js";
+import { manage } from "../cleanup.js";
+import { api, all } from "../api.js";
+import { el, button, filename, notify, date, badge, empty } from "../ui.js";
 import { editJob } from "./jobs.js";
-import { uploader, filename } from "./resumes.js";
+import { uploader } from "./resumes.js";
 import { icon } from "../icons.js";
 
-async function all(path) {
-  const rows = [];
-  while (true) {
-    const { items } = await api(path + "?limit=100&offset=" + rows.length);
-    rows.push(...items);
-    if (items.length < 100) return rows;
-  }
-}
-export async function dashboard(main, jobId, role) {
+export async function dashboard(main, jobId, role, reload) {
   const [stats, jobs, recent, files] = await Promise.all([
     api("/dashboard"),
     all("/jobs"),
@@ -271,7 +264,14 @@ export async function dashboard(main, jobId, role) {
   );
   main.className = "home";
   main.append(
-    el("h1", {}, role === "reviewer" ? "Your workspace" : "Rank resumes"),
+    el(
+      "div",
+      { class: "panel-header" },
+      el("h1", {}, role === "reviewer" ? "Your workspace" : "Rank resumes"),
+      role === "reviewer"
+        ? null
+        : button("Clean up", () => manage(reload), true),
+    ),
     el(
       "div",
       { class: "home-grid" },

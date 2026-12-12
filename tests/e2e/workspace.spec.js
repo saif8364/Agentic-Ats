@@ -314,6 +314,98 @@ test("real recruiter journey: upload, hybrid ranking, evidence, comparison, huma
   ).toBeVisible();
   await page.getByRole("link", { name: "Overview", exact: true }).click();
   await page.screenshot({ path: "test-results/dashboard.png", fullPage: true });
+  const click = async (name) =>
+    page.getByRole("button", { name, exact: true }).click();
+  const modal = page.locator("dialog");
+  await click("Clean up");
+  await modal.getByLabel("What to delete").selectOption("candidates");
+  await modal.getByLabel("synthetic-005.pdf").check();
+  await click("Review deletion");
+  await expect(modal).toContainText("Delete 1 resume?");
+  await click("Delete permanently");
+  await expect(page.getByLabel(/synthetic-005.pdf/)).toHaveCount(0);
+  await expect(page.locator(".history-item")).toContainText(job);
+  const linked = await pool.query(
+    "SELECT id FROM workflow_runs WHERE workspace_id=$1",
+    [workspace],
+  );
+  const runId = linked.rows[0].id;
+  await expect
+    .poll(
+      async () =>
+        (
+          await pool.query(
+            "SELECT status FROM tasks WHERE workspace_id=$1 AND kind='erase'",
+            [workspace],
+          )
+        ).rows[0]?.status,
+      { timeout: 30000 },
+    )
+    .toBe("done");
+  expect(
+    (
+      await pool.query("SELECT thread_id FROM checkpoints WHERE thread_id=$1", [
+        runId,
+      ])
+    ).rowCount,
+  ).toBeGreaterThan(0);
+  await page.getByRole("link", { name: "Jobs", exact: true }).click();
+  const remove = page
+    .getByRole("row")
+    .filter({ hasText: job })
+    .getByRole("button", { name: "Delete", exact: true });
+  await remove.click();
+  await expect(modal).toContainText("Delete 1 job, 1 ranking?");
+  await click("Cancel");
+  await remove.click();
+  await click("Delete permanently");
+  await expect(page.getByText(job)).toHaveCount(0);
+  await expect(modal).not.toBeVisible();
+  expect(
+    (
+      await pool.query("SELECT thread_id FROM checkpoints WHERE thread_id=$1", [
+        runId,
+      ])
+    ).rowCount,
+  ).toBe(0);
+  expect(
+    (
+      await pool.query(
+        "SELECT status FROM approvals WHERE workspace_id=$1 AND deleted_run_id=$2",
+        [workspace, runId],
+      )
+    ).rows,
+  ).toEqual([{ status: "approved" }]);
+  expect(
+    (
+      await pool.query(
+        "SELECT id FROM resumes WHERE workspace_id=$1 AND status='ready'",
+        [workspace],
+      )
+    ).rowCount,
+  ).toBe(2);
+  await page.getByRole("link", { name: "Overview", exact: true }).click();
+  await click("Clean up");
+  await modal.getByLabel("What to delete").selectOption("candidates");
+  await click("Select all shown");
+  await expect(modal).toContainText("2 selected");
+  await click("Review deletion");
+  await expect(modal).toContainText("Delete 2 resumes?");
+  await click("Delete permanently");
+  await expect(modal).not.toBeVisible();
+  await expect(page.getByLabel(/synthetic-00/)).toHaveCount(0);
+  await expect
+    .poll(
+      async () =>
+        (
+          await pool.query(
+            "SELECT id FROM tasks WHERE workspace_id=$1 AND kind='erase' AND status='done'",
+            [workspace],
+          )
+        ).rowCount,
+      { timeout: 30000 },
+    )
+    .toBe(3);
 });
 
 test("dashboard adds a new job and automatically selects an uploaded Word resume by its original name", async ({
@@ -339,14 +431,12 @@ test("dashboard adds a new job and automatically selects an uploaded Word resume
   const buffer = await readFile(
     "evaluation/golden-set/documents/synthetic-002.docx",
   );
-  await page
-    .locator("#resume-files")
-    .setInputFiles({
-      name,
-      mimeType:
-        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-      buffer,
-    });
+  await page.locator("#resume-files").setInputFiles({
+    name,
+    mimeType:
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    buffer,
+  });
   await expect(page.getByLabel(name)).toBeChecked();
   await expect(page.getByRole("button", { name: "Rank resumes" })).toBeEnabled({
     timeout: 45000,

@@ -54,6 +54,10 @@ sidebar.addEventListener("click", (event) => {
     main.focus();
   }
 });
+document.querySelector("#detail-dialog").addEventListener("close", (event) => {
+  if (!event.target.open)
+    document.querySelector("#dialog-content").replaceChildren();
+});
 document.querySelector("#close-dialog").onclick = () =>
   document.querySelector("dialog").close();
 function navigation() {
@@ -176,11 +180,13 @@ async function approvals(parent) {
         ? table(
             ["Candidate", "Action", "Reason", "Status", "Review"],
             items.map((a) => [
-              el(
-                "a",
-                { href: "#runs/" + a.run_id },
-                a.original_name || "View result",
-              ),
+              a.run_id
+                ? el(
+                    "a",
+                    { href: "#runs/" + a.run_id },
+                    a.original_name || "View result",
+                  )
+                : (a.original_name || "Candidate") + " (ranking deleted)",
               a.action,
               a.reason,
               badge(a.status),
@@ -330,14 +336,15 @@ async function render() {
   );
   const content = el("div");
   try {
-    if (page === "jobs") await jobs(content, render);
-    else if (page === "resumes") await resumes(content, render);
-    else if (page === "runs") await runs(content, render, id);
+    const canDelete = user.role !== "reviewer";
+    if (page === "jobs") await jobs(content, render, canDelete);
+    else if (page === "resumes") await resumes(content, render, canDelete);
+    else if (page === "runs") await runs(content, render, id, canDelete);
     else if (page === "approvals") await approvals(content);
     else if (page === "models") await models(content);
     else if (page === "privacy") await privacy(content);
     else if (page === "evaluation") await evaluation(content);
-    else await dashboard(content, id, user.role);
+    else await dashboard(content, id, user.role, render);
     if (generation === renderId) main.replaceChildren(content);
   } catch (error) {
     if (error.status === 401) {

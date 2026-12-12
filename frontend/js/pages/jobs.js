@@ -1,3 +1,4 @@
+import { deleteButton } from "../cleanup.js";
 import { api } from "../api.js";
 import {
   el,
@@ -165,7 +166,7 @@ export function editJob(job, reload) {
   };
   dialog(job ? "Edit job" : "Create a job", form);
 }
-export async function jobs(main, reload) {
+export async function jobs(main, reload, canDelete) {
   const { items } = await api("/jobs?limit=100");
   main.append(
     title(
@@ -256,6 +257,7 @@ export async function jobs(main, reload) {
                       true,
                     )
                   : null,
+                canDelete ? deleteButton("jobs", j, reload) : null,
               ),
             ]),
           )

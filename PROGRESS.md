@@ -11,3 +11,7 @@ Replaced corrupted glyphs with local SVG icons, simplified navigation and accoun
 
 ## Guided ranking and downloads
 Applied migration 003. The dashboard supports creating or selecting a job, uploading and selecting resumes, tracking processing, and ranking only the selected IDs. Names stay separate from scoring and are cleared on erasure. Results offer original documents and a Word explanation from the saved job and ranking. Re-uploading identical bytes can restore a missing legacy filename. Existing names take precedence for duplicates.
+
+## Dashboard cleanup
+
+Applied migration 004 and exported the API schema. Overview supports searchable bulk deletion. Jobs, Rankings and Resumes support single-item deletion. Workspace checks, preview validation, withdrawal of pending proposals and retention of reviewed decisions are in place. Candidate erasure now removes affected runs and their checkpoints transactionally. File and vector cleanup still uses worker tasks. Legacy unscoped rankings are included on erasure.

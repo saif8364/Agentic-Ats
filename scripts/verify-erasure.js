@@ -58,6 +58,10 @@ try {
       id,
     ])
   ).rows[0];
+  const threads = await pool.query(
+    "SELECT id FROM workflow_runs WHERE workspace_id=$1 AND (resume_ids IS NULL OR $2=ANY(resume_ids))",
+    [original.workspace_id, id],
+  );
   await request(`/candidates/${resume.candidate_id}`, "DELETE");
   const remaining = await request("/candidates?limit=100");
   assert.ok(!remaining.items.some((c) => c.id === resume.candidate_id));
@@ -93,10 +97,6 @@ try {
     const c = await store.collection(index.collection_name);
     assert.equal((await c.get({ where: { resume_id: id } })).ids.length, 0);
   }
-  const threads = await pool.query(
-    "SELECT id FROM workflow_runs WHERE workspace_id=$1",
-    [original.workspace_id],
-  );
   for (const run of threads.rows)
     assert.equal(
       (
@@ -108,7 +108,7 @@ try {
       0,
     );
   console.log(
-    "Verified candidate exclusion, file/text/vector/reference erasure, all recorded index versions, and workspace checkpoint removal.",
+    "Verified candidate exclusion, file/text/vector/reference erasure, all recorded index versions, and affected checkpoint removal.",
   );
 } finally {
   await pool.end();

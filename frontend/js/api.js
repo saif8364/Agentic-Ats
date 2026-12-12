@@ -24,3 +24,12 @@ export async function api(path, { method = "GET", body } = {}) {
   }
   return data;
 }
+
+export async function all(path) {
+  const rows = [];
+  while (true) {
+    const { items } = await api(path + "?limit=100&offset=" + rows.length);
+    rows.push(...items);
+    if (items.length < 100) return rows;
+  }
+}

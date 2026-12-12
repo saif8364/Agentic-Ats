@@ -1,3 +1,4 @@
+import { cleanup, selection, confirmation } from "../services/cleanup.js";
 import { report } from "../services/report.js";
 import { Router } from "express";
 import { z } from "zod";
@@ -248,36 +249,16 @@ export function reviewRoutes(pool) {
     );
     res.json({ ...row, resumes: resumes.rows });
   });
+
+  router.post("/cleanup/preview", writer, async (req, res) => {
+    res.json(await cleanup(pool, req.user, selection.parse(req.body), true));
+  });
+  router.post("/cleanup", writer, async (req, res) => {
+    res.json(await cleanup(pool, req.user, confirmation.parse(req.body)));
+  });
   router.delete("/candidates/:id", writer, async (req, res) => {
     const id = uuid.parse(req.params.id);
-    await transaction(pool, async (db) => {
-      await db.query("SELECT pg_advisory_xact_lock(hashtext($1))", [
-        req.user.workspace_id,
-      ]);
-      const r = await db.query(
-        "UPDATE candidates SET deleted_at=now(),label='Erased candidate' WHERE id=$1 AND workspace_id=$2 AND deleted_at IS NULL RETURNING id",
-        [id, req.user.workspace_id],
-      );
-      if (!r.rowCount) throw notFound();
-      await db.query(
-        "UPDATE resumes SET status='deleted',original_name=NULL,document=NULL WHERE candidate_id=$1",
-        [id],
-      );
-      await db.query(
-        "UPDATE tasks SET status='done' WHERE entity_id IN (SELECT id FROM resumes WHERE candidate_id=$1) AND kind IN ('ingest','index') AND status='pending'",
-        [id],
-      );
-      // Invalidate all workspace runs before physical erasure; checkpoints are purged by the worker under the same workspace advisory lock used for workflows.
-      await db.query(
-        "UPDATE workflow_runs SET results=NULL,status='invalidated',updated_at=now() WHERE workspace_id=$1",
-        [req.user.workspace_id],
-      );
-      await db.query(
-        "INSERT INTO tasks(workspace_id,kind,entity_id) VALUES($1,'erase',$2)",
-        [req.user.workspace_id, id],
-      );
-      await audit(db, req.user, "candidate.erasure_requested", id);
-    });
+    await cleanup(pool, req.user, selection.parse({ candidates: [id] }));
     res.status(202).json({ id, status: "erasure_pending" });
   });
   router.get("/privacy/tasks", reviewer, async (req, res) => {

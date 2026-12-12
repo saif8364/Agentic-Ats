@@ -11,5 +11,5 @@ Use a disposable workspace and generated documents. Rehearse the timing and allo
 | 3:45–4:55 | Compare two candidates and open evidence | Each score reflects the documented criteria. Missing evidence calls for review. It does not establish inability. |
 | 4:55–5:55 | Propose a shortlist action, review and open audit | The server checks the reviewer role and requires a reason. The decision and audit event commit together. |
 | 5:55–6:55 | Open model registry and evaluation | The synthetic gain came from one query. The significance and human annotation requirements remain open. |
-| 6:55–7:35 | Erase a synthetic candidate and inspect task status | Access is removed first. Physical cleanup follows. This implementation invalidates the workspace rankings to protect checkpoint data. |
+| 6:55–7:35 | Erase a synthetic candidate and inspect task status | Access is removed first. Physical cleanup follows. Linked rankings and legacy rankings without a selection are deleted. |
 | 7:35–8:00 | Show verification and outstanding criteria | The local workflow runs with cached models. Full offline isolation, independent evaluation and broader fairness testing still need evidence. |

@@ -46,7 +46,13 @@ Provisioning creates a random password in .env when the seed fields are empty. W
 
 ## Demonstrate the workflow
 
-Create a job with a description mentioning Node.js and PostgreSQL. Use Extract requirements and review the draft before saving. Upload synthetic-001.pdf, synthetic-002.docx and synthetic-046.pdf from evaluation/golden-set/documents. On Overview, choose a reviewed job or create one with New job. Uploads there are selected automatically. Check any existing resumes to include, then choose Rank resumes. The Jobs page also opens this picker with the job preselected. On Rankings, use Download resume for the original bytes, Match report for the Word explanation, or Why this score? for evidence. Compare two candidates, propose an action and review it in Human approvals. Files saved before migration 003 have a generated label until the identical file is uploaded again. Inspect Audit & privacy. Erasure invalidates all rankings and checkpoints in that workspace. Only demonstrate it in a disposable workspace.
+Create a job with a description mentioning Node.js and PostgreSQL. Use Extract requirements and review the draft before saving. Upload synthetic-001.pdf, synthetic-002.docx and synthetic-046.pdf from evaluation/golden-set/documents. On Overview, choose a reviewed job or create one with New job. Uploads there are selected automatically. Check any existing resumes to include, then choose Rank resumes. The Jobs page also opens this picker with the job preselected. On Rankings, use Download resume for the original bytes, Match report for the Word explanation, or Why this score? for evidence. Compare two candidates, propose an action and review it in Human approvals. Files saved before migration 003 have a generated label until the identical file is uploaded again. Inspect Audit & privacy.
+
+## Clean up dashboard
+
+From Overview, choose **Clean up**, pick Jobs, Rankings or Resumes, and select the items to remove. Search and **Select all shown** work together. Review the counts before choosing **Delete permanently**. Administrators and recruiters can also delete individual items from each list. Archive keeps a job in the Jobs list.
+
+Deleting jobs removes their rankings and keeps resumes. Deleting rankings keeps jobs and resumes. Deleting a resume erases that candidate's files and removes linked rankings, including older rankings with no saved selection. File and vector removal runs in the background. Check Audit & privacy for task status. Pending proposals for deleted rankings are withdrawn. Reviewed decisions and audit records remain. Deletion cannot be undone.
 
 ## Verification
 

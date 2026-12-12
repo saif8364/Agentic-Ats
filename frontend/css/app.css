@@ -1043,3 +1043,54 @@ details summary {
     flex-basis: 100%;
   }
 }
+
+.delete-item {
+  color: #96372a;
+  border-color: transparent;
+  background: transparent;
+}
+.delete-item:hover {
+  background: #fff3ef;
+  color: #83291f;
+}
+.cleanup {
+  display: grid;
+  gap: 16px;
+  overflow-wrap: anywhere;
+}
+.cleanup-list {
+  max-height: 32vh;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 12px;
+  display: grid;
+  gap: 12px;
+}
+.cleanup-list label {
+  margin: 0;
+  cursor: pointer;
+}
+.cleanup-filter {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.cleanup-filter > * {
+  flex: 1 1 175px;
+  min-width: 0;
+}
+.cleanup .actions {
+  justify-content: space-between;
+}
+dialog:has(.cleanup) {
+  width: min(560px, 94vw);
+}
+.home > .panel-header {
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.home > .panel-header h1 {
+  margin: 0;
+}

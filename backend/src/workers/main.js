@@ -191,15 +191,6 @@ async function perform(task) {
         [resume.id],
       );
     }
-    const { rows: runs } = await pool.query(
-      "SELECT id FROM workflow_runs WHERE workspace_id=$1",
-      [task.workspace_id],
-    );
-    for (const run of runs) await saver.deleteThread(run.id);
-    await pool.query(
-      "UPDATE approvals SET reason=$1,review_reason=CASE WHEN review_reason IS NULL THEN NULL ELSE $1 END WHERE candidate_id=$2",
-      ["Erased candidate data", task.entity_id],
-    );
   }
 }
 console.log("ATS worker started");
