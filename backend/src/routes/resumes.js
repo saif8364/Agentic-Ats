@@ -12,6 +12,7 @@ import { uuid, pagination } from "./jobs.js";
 export function resumeRoutes(pool) {
   const router = Router();
   const upload = multer({
+    defParamCharset: "utf8",
     storage: multer.memoryStorage(),
     limits: { fileSize: 10 * 1024 * 1024, files: 10, fields: 0, parts: 10 },
   });
@@ -28,7 +29,10 @@ export function resumeRoutes(pool) {
         );
       const items = [];
       for (const file of req.files) {
-        const format = path.extname(file.originalname).slice(1).toLowerCase();
+        const name = path.win32
+          .basename(file.originalname)
+          .replace(/[\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]/g, "");
+        const format = path.extname(name).slice(1).toLowerCase();
         try {
           await validateFile(file.buffer, format);
         } catch {
@@ -52,10 +56,23 @@ export function resumeRoutes(pool) {
             const {
               rows: [existing],
             } = await db.query(
-              "SELECT id,status FROM resumes WHERE workspace_id=$1 AND content_hash=$2",
+              "SELECT id,status,original_name FROM resumes WHERE workspace_id=$1 AND content_hash=$2",
               [req.user.workspace_id, hash],
             );
-            if (existing) return { id: existing.id, status: "duplicate" };
+            if (existing) {
+              if (existing.status === "deleted")
+                return { status: "failed", error: "ERASURE_PENDING" };
+              if (!existing.original_name)
+                await db.query(
+                  "UPDATE resumes SET original_name=$1 WHERE id=$2 AND status!='deleted'",
+                  [name, existing.id],
+                );
+              return {
+                id: existing.id,
+                original_name: existing.original_name || name,
+                status: "duplicate",
+              };
+            }
             const {
               rows: [candidate],
             } = await db.query(
@@ -63,17 +80,30 @@ export function resumeRoutes(pool) {
               [req.user.workspace_id, `Candidate ${id.slice(0, 8)}`],
             );
             await db.query(
-              "INSERT INTO resumes(id,workspace_id,candidate_id,content_hash,file_path,format) VALUES($1,$2,$3,$4,$5,$6)",
-              [id, req.user.workspace_id, candidate.id, hash, filePath, format],
+              "INSERT INTO resumes(id,workspace_id,candidate_id,content_hash,file_path,format,original_name) VALUES($1,$2,$3,$4,$5,$6,$7)",
+              [
+                id,
+                req.user.workspace_id,
+                candidate.id,
+                hash,
+                filePath,
+                format,
+                name,
+              ],
             );
             await db.query(
               "INSERT INTO tasks(workspace_id,kind,entity_id) VALUES($1,'ingest',$2)",
               [req.user.workspace_id, id],
             );
             await audit(db, req.user, "resume.uploaded", id);
-            return { id, candidate_id: candidate.id, status: "queued" };
+            return {
+              id,
+              original_name: name,
+              candidate_id: candidate.id,
+              status: "queued",
+            };
           });
-          if (result.status === "duplicate") await unlink(filePath);
+          if (result.status !== "queued") await unlink(filePath);
           items.push(result);
         } catch (error) {
           await unlink(filePath).catch(() => {});
@@ -88,7 +118,7 @@ export function resumeRoutes(pool) {
     res.json({
       items: (
         await pool.query(
-          "SELECT id,candidate_id,format,status,error_code,created_at FROM resumes WHERE workspace_id=$1 AND status!='deleted' ORDER BY created_at DESC LIMIT $2 OFFSET $3",
+          "SELECT id,candidate_id,original_name,format,status,error_code,created_at FROM resumes WHERE workspace_id=$1 AND status!='deleted' ORDER BY created_at DESC LIMIT $2 OFFSET $3",
           [req.user.workspace_id, limit, offset],
         )
       ).rows,
@@ -98,7 +128,7 @@ export function resumeRoutes(pool) {
     const {
       rows: [row],
     } = await pool.query(
-      "SELECT id,candidate_id,format,status,document,error_code FROM resumes WHERE id=$1 AND workspace_id=$2 AND status!='deleted'",
+      "SELECT id,candidate_id,original_name,format,status,document,error_code FROM resumes WHERE id=$1 AND workspace_id=$2 AND status!='deleted'",
       [uuid.parse(req.params.id), req.user.workspace_id],
     );
     if (!row) throw notFound();
@@ -108,15 +138,15 @@ export function resumeRoutes(pool) {
     const {
       rows: [row],
     } = await pool.query(
-      "SELECT file_path,format FROM resumes WHERE id=$1 AND workspace_id=$2 AND status!='deleted'",
+      "SELECT file_path,original_name,format FROM resumes WHERE id=$1 AND workspace_id=$2 AND status!='deleted'",
       [uuid.parse(req.params.id), req.user.workspace_id],
     );
     if (!row?.file_path) throw notFound();
-    res.set(
-      "Content-Disposition",
-      `attachment; filename="resume.${row.format}"`,
+    res.download(
+      row.file_path,
+      row.original_name ||
+        "resume-" + req.params.id.slice(0, 8) + "." + row.format,
     );
-    res.sendFile(row.file_path);
   });
   router.post("/:id/retry", writer, async (req, res) => {
     const id = uuid.parse(req.params.id);

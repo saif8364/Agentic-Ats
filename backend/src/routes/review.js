@@ -1,3 +1,4 @@
+import { report } from "../services/report.js";
 import { Router } from "express";
 import { z } from "zod";
 import { transaction } from "../config/db.js";
@@ -12,7 +13,7 @@ export function reviewRoutes(pool) {
     res.json({
       items: (
         await pool.query(
-          "SELECT id,job_id,status,stage,error_code,attempts,created_at FROM workflow_runs WHERE workspace_id=$1 ORDER BY created_at DESC LIMIT $2 OFFSET $3",
+          "SELECT id,job_id,job_snapshot->>'title' AS job_title,status,stage,error_code,attempts,created_at FROM workflow_runs WHERE workspace_id=$1 ORDER BY created_at DESC LIMIT $2 OFFSET $3",
           [req.user.workspace_id, limit, offset],
         )
       ).rows,
@@ -22,7 +23,7 @@ export function reviewRoutes(pool) {
     const {
       rows: [run],
     } = await pool.query(
-      "SELECT id,job_id,status,stage,error_code,attempts,created_at,updated_at FROM workflow_runs WHERE id=$1 AND workspace_id=$2",
+      "SELECT id,job_id,job_snapshot->>'title' AS job_title,status,stage,error_code,attempts,created_at,updated_at FROM workflow_runs WHERE id=$1 AND workspace_id=$2",
       [uuid.parse(req.params.id), req.user.workspace_id],
     );
     if (!run) throw notFound();
@@ -52,11 +53,41 @@ export function reviewRoutes(pool) {
     );
     if (!run) throw notFound();
     const { rows } = await pool.query(
-      "SELECT id FROM candidates WHERE workspace_id=$1 AND deleted_at IS NULL",
-      [req.user.workspace_id],
+      "SELECT r.id,r.candidate_id,r.original_name,r.format FROM resumes r JOIN candidates c ON c.id=r.candidate_id WHERE r.workspace_id=$1 AND r.id=ANY($2::uuid[]) AND c.deleted_at IS NULL AND r.status='ready'",
+      [req.user.workspace_id, (run.results ?? []).map((i) => i.resume_id)],
     );
-    const active = new Set(rows.map((c) => c.id));
-    res.json({ items: (run.results ?? []).filter((c) => active.has(c.id)) });
+    const files = new Map(rows.map((r) => [r.id, r]));
+    res.json({
+      items: (run.results ?? [])
+        .filter((i) => files.get(i.resume_id)?.candidate_id === i.id)
+        .map((i) => ({ ...i, filename: displayName(files.get(i.resume_id)) })),
+    });
+  });
+  function displayName(r) {
+    return r.original_name || "resume-" + r.id.slice(0, 8) + "." + r.format;
+  }
+  router.get("/runs/:id/rankings/:candidateId/report", async (req, res) => {
+    const {
+      rows: [row],
+    } = await pool.query(
+      "SELECT w.job_snapshot,w.created_at,i.item,r.original_name,r.id,r.format FROM workflow_runs w CROSS JOIN LATERAL jsonb_array_elements(w.results) i(item) JOIN resumes r ON r.workspace_id=w.workspace_id AND r.id::text=i.item->>'resume_id' AND r.candidate_id::text=i.item->>'id' JOIN candidates c ON c.id=r.candidate_id AND c.workspace_id=w.workspace_id WHERE w.workspace_id=$1 AND w.id=$2 AND c.id=$3 AND c.deleted_at IS NULL AND r.status='ready' AND w.status IN ('human_review','completed')",
+      [
+        req.user.workspace_id,
+        uuid.parse(req.params.id),
+        uuid.parse(req.params.candidateId),
+      ],
+    );
+    if (!row) throw notFound();
+    const name = displayName(row);
+    const buffer = await report(
+      row.job_snapshot,
+      row.item,
+      name,
+      row.created_at,
+    );
+    res
+      .attachment(name.replace(/\.[^.]+$/, "") + " - Match report.docx")
+      .send(buffer);
   });
   router.post("/runs/:id/retry", writer, async (req, res) => {
     const id = uuid.parse(req.params.id);
@@ -84,7 +115,7 @@ export function reviewRoutes(pool) {
     res.json({
       items: (
         await pool.query(
-          "SELECT * FROM approvals WHERE workspace_id=$1 ORDER BY created_at DESC LIMIT $2 OFFSET $3",
+          "SELECT a.*,(SELECT r.original_name FROM resumes r WHERE r.workspace_id=a.workspace_id AND r.candidate_id=a.candidate_id AND r.status!='deleted' ORDER BY r.created_at DESC LIMIT 1) AS original_name FROM approvals a WHERE a.workspace_id=$1 ORDER BY a.created_at DESC LIMIT $2 OFFSET $3",
           [req.user.workspace_id, limit, offset],
         )
       ).rows,
@@ -229,7 +260,7 @@ export function reviewRoutes(pool) {
       );
       if (!r.rowCount) throw notFound();
       await db.query(
-        "UPDATE resumes SET status='deleted',document=NULL WHERE candidate_id=$1",
+        "UPDATE resumes SET status='deleted',original_name=NULL,document=NULL WHERE candidate_id=$1",
         [id],
       );
       await db.query(

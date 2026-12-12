@@ -193,6 +193,38 @@ for (const path of [
   "/evaluations/latest",
 ])
   operation(path, "get", `Read ${path}`);
+paths["/api/v1/jobs/{id}/runs"].post.requestBody = {
+  required: false,
+  ...json({
+    type: "object",
+    additionalProperties: false,
+    properties: {
+      resume_ids: {
+        type: "array",
+        items: { type: "string", format: "uuid" },
+        minItems: 1,
+        maxItems: 5000,
+        uniqueItems: true,
+        description:
+          "Ready resumes in this workspace. Omit for all ready resumes.",
+      },
+      version: { type: "integer", minimum: 1 },
+    },
+  }),
+};
+operation(
+  "/runs/{id}/rankings/{candidateId}/report",
+  "get",
+  "Download the match explanation for a ranked resume",
+);
+paths["/api/v1/runs/{id}/rankings/{candidateId}/report"].get.responses[200] = {
+  description: "Word document with scores and evidence",
+  content: {
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document": {
+      schema: { type: "string", format: "binary" },
+    },
+  },
+};
 operation("/resumes/{id}/file", "get", "Download authorized original document");
 paths["/api/v1/resumes/{id}/file"].get.responses[200] = {
   description: "Original PDF or DOCX attachment",

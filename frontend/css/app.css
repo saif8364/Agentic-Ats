@@ -703,3 +703,343 @@ footer {
     text-align: right;
   }
 }
+
+.home {
+  max-width: 1190px;
+  margin: auto;
+}
+.home h1 {
+  margin-top: 0;
+  font-size: 30px;
+}
+.home-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(295px, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.home-grid .panel {
+  padding: 24px 26px;
+  margin: 14px 0 18px;
+}
+.home-grid h2 {
+  margin: 0;
+  font-size: 17px;
+}
+.step-heading,
+.job-picker,
+.job-info,
+.rank-footer,
+.file-row,
+.file-tools,
+.shortcuts a,
+.history-item,
+.downloads {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.step-heading span {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  font-size: 13px;
+  color: var(--green);
+  border-radius: 50%;
+  background: #e5efe7;
+}
+.job-picker {
+  margin: 16px 0 8px;
+}
+.job-picker select {
+  min-width: 0;
+  flex: 1;
+  font-size: 14px;
+  height: 43px;
+}
+.home button,
+.panel button,
+details summary {
+  font-size: 13px;
+}
+.job-info {
+  margin-bottom: 24px;
+  color: #5a695f;
+  font-size: 13px;
+  justify-content: space-between;
+  overflow-wrap: anywhere;
+}
+.job-info button,
+.file-tools button {
+  color: var(--green);
+  font-size: 12px;
+  flex: none;
+  border: 0;
+  padding: 7px 3px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.rank-card .dropzone {
+  padding: 19px 12px;
+  margin-top: 16px;
+  gap: 5px;
+  font-size: 14px;
+}
+.dropzone button {
+  justify-self: center;
+  margin-top: 5px;
+}
+.file-tools {
+  margin-top: 18px;
+}
+.file-tools input {
+  min-width: 0;
+  flex: 1;
+  font-size: 13px;
+  padding: 9px 12px;
+}
+.file-list {
+  max-height: 226px;
+  overflow: auto;
+  margin-top: 10px;
+}
+.file-row {
+  cursor: pointer;
+  padding: 12px 5px;
+  border-bottom: 1px solid #edf0eb;
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.file-row:hover {
+  background: #f7faf7;
+}
+.file-row svg {
+  color: #758c7d;
+  flex: none;
+}
+.file-row .badge {
+  margin-left: auto;
+  font-size: 11px;
+}
+.filename {
+  overflow-wrap: anywhere;
+  min-width: 0;
+  color: #254c3d;
+  font-size: 13px;
+}
+input[type="checkbox"] {
+  accent-color: #254c3d;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  cursor: pointer;
+}
+.rank-footer {
+  justify-content: space-between;
+  margin-top: 18px;
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+.rank-footer span,
+.history-item small {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  color: #606e64;
+}
+.rank-footer button {
+  min-height: 44px;
+  padding-inline: 24px;
+}
+.rank-footer button:disabled {
+  cursor: not-allowed;
+}
+.history a,
+.shortcuts a,
+.downloads a {
+  color: var(--green);
+  font-size: 13px;
+  text-decoration: none;
+}
+.history .panel-header {
+  padding-bottom: 8px;
+}
+.history-item,
+.shortcuts a {
+  padding: 15px 0;
+  border-bottom: 1px solid #e9eee9;
+  justify-content: space-between;
+}
+.history-item div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.history-item:last-child,
+.shortcuts a:last-child {
+  border: 0;
+  padding-bottom: 2px;
+}
+.history a:hover,
+.shortcuts a:hover,
+.downloads a:hover {
+  text-decoration: underline;
+}
+.shortcuts {
+  padding: 0 24px;
+}
+.shortcuts strong {
+  margin-left: auto;
+}
+.downloads {
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.downloads a {
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 12px;
+}
+.candidate-file {
+  min-width: 165px;
+  max-width: 300px;
+}
+details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--green);
+}
+.advanced[open] summary {
+  margin-bottom: 16px;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 980px) {
+  .home-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}
+@media (max-width: 680px) {
+  .home-grid .panel {
+    padding: 18px 15px;
+  }
+  .rank-footer button {
+    width: 100%;
+  }
+  .job-picker button {
+    padding: 10px;
+  }
+  .file-tools {
+    gap: 6px;
+  }
+  .history-item {
+    flex-wrap: wrap;
+  }
+  .dropzone {
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .panel-header {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .file-row {
+    gap: 5px;
+  }
+  .file-row svg {
+    display: none;
+  }
+}
+
+.home-grid .panel,
+.home-grid > div,
+.rank-footer > div {
+  min-width: 0;
+}
+.rank-footer > div {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.rankings button:disabled {
+  cursor: default;
+}
+.rankings .score {
+  font-size: 18px;
+}
+.rankings .downloads {
+  gap: 8px 15px;
+}
+.rankings .candidate-file {
+  min-width: 132px;
+}
+.rankings .actions button {
+  padding: 9px 12px;
+}
+.page-title h1 {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 800px) {
+  .rankings {
+    padding: 16px;
+  }
+  .rankings .table-wrap {
+    overflow: visible;
+  }
+  .rankings table,
+  .rankings tbody {
+    display: block;
+  }
+  .rankings thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .rankings tr {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 10px;
+    border-top: 1px solid var(--border);
+    padding: 18px 0;
+    margin-top: 12px;
+  }
+  .rankings td {
+    padding: 0;
+    border: none;
+  }
+  .rankings td:nth-child(2)::before {
+    content: "Rank ";
+  }
+  .rankings td:nth-child(4) {
+    grid-area: 1/3;
+    color: var(--green);
+  }
+  .rankings td:nth-child(4)::after {
+    content: " / 100";
+  }
+  .rankings td:nth-child(3),
+  .rankings td:nth-child(5),
+  .rankings td:nth-child(6) {
+    grid-column: 1/-1;
+  }
+  .rankings td:nth-child(5)::before {
+    content: "Missing skills: ";
+    font-weight: 600;
+  }
+  .rankings .candidate-file {
+    max-width: none;
+  }
+  .rankings .downloads {
+    padding: 6px 0;
+  }
+  .rank-footer > div {
+    flex-basis: 100%;
+  }
+}

@@ -39,7 +39,7 @@ export class ChromaStore {
       });
     }
   }
-  async search(name, vector, workspaceId, limit = 50) {
+  async search(name, vector, workspaceId, limit = 50, resumeIds = null) {
     this.validate([vector]);
     const collection = await this.collection(name),
       count = await collection.count();
@@ -50,7 +50,14 @@ export class ChromaStore {
       const result = await collection.query({
         queryEmbeddings: [vector],
         nResults: n,
-        where: { workspace_id: workspaceId },
+        where: resumeIds
+          ? {
+              $and: [
+                { workspace_id: workspaceId },
+                { resume_id: { $in: resumeIds } },
+              ],
+            }
+          : { workspace_id: workspaceId },
         include: ["metadatas", "distances"],
       });
       const best = new Map();

@@ -37,6 +37,7 @@
     "bcryptjs": "3.0.3",
     "chromadb": "3.5.0",
     "cookie-parser": "1.4.7",
+    "docx": "9.16.2",
     "express": "5.3.0",
     "express-rate-limit": "8.7.6",
     "helmet": "9.0.0",
@@ -53,7 +54,6 @@
   },
   "devDependencies": {
     "@playwright/test": "1.66.0",
-    "docx": "9.16.2",
     "pdf-lib": "1.17.1",
     "prettier": "3.9.6",
     "supertest": "7.3.2",

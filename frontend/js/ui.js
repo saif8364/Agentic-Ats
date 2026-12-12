@@ -24,7 +24,17 @@ export const badge = (status) =>
   el(
     "span",
     { class: `badge ${status}` },
-    status?.replaceAll("_", " ") ?? "unknown",
+    {
+      human_review: "Ready for review",
+      completed: "Reviewed",
+      queued: "Waiting",
+      processing: "Processing",
+      ready: "Ready",
+      running: "Ranking",
+      invalidated: "Out of date",
+    }[status] ??
+      status?.replaceAll("_", " ") ??
+      "unknown",
   );
 export const empty = (title, description) =>
   el("div", { class: "empty" }, el("strong", {}, title), description);
@@ -77,12 +87,7 @@ export function title(name, description, action) {
   return el(
     "div",
     { class: "page-title" },
-    el(
-      "div",
-      {},
-      el("h1", {}, name),
-      el("p", { class: "intro" }, description),
-    ),
+    el("div", {}, el("h1", {}, name), el("p", { class: "intro" }, description)),
     action,
   );
 }

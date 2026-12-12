@@ -168,11 +168,36 @@ export function jobsRoutes(pool) {
           "REVIEW_REQUIRED",
           "Review job requirements before ranking",
         );
+      const { resume_ids: ids, version } = z
+        .object({
+          resume_ids: z.array(uuid).min(1).max(5000).optional(),
+          version: z.number().int().positive().optional(),
+        })
+        .strict()
+        .parse(req.body ?? {});
+      if (version && version !== job.version)
+        throw new HttpError(
+          409,
+          "STALE_JOB",
+          "The job changed. Refresh and review the updated requirements.",
+        );
+      if (ids) {
+        const selected = await db.query(
+          "SELECT r.id FROM resumes r JOIN candidates c ON r.candidate_id=c.id AND c.workspace_id=r.workspace_id WHERE r.workspace_id=$1 AND r.id=ANY($2::uuid[]) AND r.status='ready' AND c.deleted_at IS NULL FOR SHARE",
+          [req.user.workspace_id, ids],
+        );
+        if (selected.rowCount !== ids.length)
+          throw new HttpError(
+            409,
+            "SELECTION_CHANGED",
+            "Some resumes are unavailable. Refresh your selection.",
+          );
+      }
       const {
         rows: [run],
       } = await db.query(
-        "INSERT INTO workflow_runs(workspace_id,job_id,created_by,job_snapshot) VALUES($1,$2,$3,$4) RETURNING id,status",
-        [req.user.workspace_id, job.id, req.user.id, job],
+        "INSERT INTO workflow_runs(workspace_id,job_id,created_by,job_snapshot,resume_ids) VALUES($1,$2,$3,$4,$5) RETURNING id,status",
+        [req.user.workspace_id, job.id, req.user.id, job, ids ?? null],
       );
       await db.query(
         "INSERT INTO tasks(workspace_id,kind,entity_id) VALUES($1,'run',$2)",

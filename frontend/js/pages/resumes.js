@@ -10,51 +10,70 @@ import {
   notify,
   date,
 } from "../ui.js";
-export async function resumes(main, reload) {
-  const { items } = await api("/resumes?limit=100");
+export const filename = (r) =>
+  r.original_name || "resume-" + r.id.slice(0, 8) + "." + r.format;
+export function uploader(onUploaded, toggleBusy = () => {}) {
   const input = el("input", {
     type: "file",
     accept: ".pdf,.docx",
     multiple: true,
     id: "resume-files",
+    hidden: true,
   });
+  const browse = button("Choose files", () => input.click(), true);
   const zone = el(
     "div",
     { class: "dropzone" },
-    el("strong", {}, "Bring your candidates into focus"),
+    el("strong", {}, "Drop resumes here or browse files"),
+    el("span", { class: "muted" }, "PDF or DOCX · up to 10 files, 10 MB each"),
     el(
-      "span",
-      { class: "muted" },
-      "Drop PDF or DOCX resumes here · up to 10 files, 10 MB each",
+      "label",
+      { htmlFor: "resume-files", class: "visually-hidden" },
+      "Choose resumes",
     ),
-    el("label", { for: "resume-files" }, "Choose resumes"),
+    browse,
     input,
   );
   async function upload(files) {
-    if (!files.length) return;
+    if (!files.length || input.disabled) return;
     if (files.length > 10) {
       notify("Upload up to 10 files at a time");
       return;
     }
     const form = new FormData();
     for (const file of files) form.append("resumes", file);
+    browse.disabled = true;
+    browse.textContent = "Uploading...";
     input.disabled = true;
+    toggleBusy(true);
     try {
       notify("Uploading resumes…");
       const result = await api("/resumes/upload", {
         method: "POST",
         body: form,
       });
-      notify(
-        result.items
-          .map((i) => i.status + (i.error ? `: ${i.error}` : ""))
-          .join(" · "),
+      const failed = result.items.flatMap((r, i) =>
+        r.status === "failed" ? [files[i].name] : [],
       );
-      await reload();
+      const duplicates = result.items.filter(
+        (r) => r.status === "duplicate",
+      ).length;
+      notify(
+        failed.length
+          ? "Could not add: " + failed.join(", ")
+          : duplicates
+            ? duplicates + " already saved. Using the existing files."
+            : "Resumes uploaded",
+      );
+      await onUploaded(result.items);
     } catch (e) {
       notify(e.message);
     } finally {
+      input.value = "";
+      browse.disabled = false;
+      browse.textContent = "Choose files";
       input.disabled = false;
+      toggleBusy(false);
     }
   }
   input.onchange = () => upload([...input.files]);
@@ -68,11 +87,21 @@ export async function resumes(main, reload) {
     zone.classList.remove("drag");
     upload([...e.dataTransfer.files]);
   };
+  return zone;
+}
+export async function resumes(main, reload) {
+  const { items } = await api("/resumes?limit=100");
+  const zone = uploader(() => reload());
   main.append(
     title(
-      "Candidate documents",
-      "Upload, inspect, and manage the evidence behind each recommendation.",
-      button("Refresh", reload, true),
+      "Resumes",
+      "Keep your original files here. Choose which ones to compare when you rank them.",
+      el(
+        "div",
+        { class: "actions" },
+        button("Refresh", reload, true),
+        button("Rank resumes", () => (location.hash = "dashboard")),
+      ),
     ),
     zone,
     el(
@@ -82,7 +111,14 @@ export async function resumes(main, reload) {
         ? table(
             ["Document", "Format", "Processing", "Uploaded", "Actions"],
             items.map((r) => [
-              r.id.slice(0, 8),
+              el(
+                "a",
+                {
+                  class: "filename",
+                  href: "/api/v1/resumes/" + r.id + "/file",
+                },
+                filename(r),
+              ),
               r.format.toUpperCase(),
               badge(r.status),
               date(r.created_at),

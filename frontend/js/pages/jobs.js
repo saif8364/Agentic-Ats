@@ -18,7 +18,7 @@ const weightDefaults = {
   semantic: 15,
   qualifications: 10,
 };
-function editJob(job, reload) {
+export function editJob(job, reload) {
   const form = el("form"),
     name = el("input", {
       required: true,
@@ -97,7 +97,20 @@ function editJob(job, reload) {
     field("Certifications (comma separated)", certifications),
     field("Responsibilities (one per line)", responsibilities),
   );
-  form.querySelector("h3").before(extra);
+  const advanced = el(
+    "details",
+    { class: "advanced" },
+    el("summary", {}, "More requirements & scoring weights"),
+    extra,
+    form.querySelector("h3"),
+    form.querySelector(".weights"),
+  );
+  form.querySelector(".checkbox").before(advanced);
+  description.placeholder =
+    "Describe the role, responsibilities and skills you need.";
+  required.placeholder = "e.g. Excel, SQL";
+  preferred.placeholder = "Optional";
+
   if (job?.extraction_model)
     form.prepend(
       el(
@@ -117,7 +130,7 @@ function editJob(job, reload) {
         .map((s) => s.trim())
         .filter(Boolean);
     try {
-      await api(job ? `/jobs/${job.id}` : "/jobs", {
+      const saved = await api(job ? `/jobs/${job.id}` : "/jobs", {
         method: job ? "PATCH" : "POST",
         body: {
           title: name.value,
@@ -143,7 +156,7 @@ function editJob(job, reload) {
       });
       document.querySelector("dialog").close();
       notify("Job saved");
-      await reload();
+      await reload(saved);
     } catch (error) {
       showError(form, error);
     } finally {
@@ -225,16 +238,8 @@ export async function jobs(main, reload) {
                     )
                   : null,
                 !j.archived
-                  ? button("Run ranking", async () => {
-                      try {
-                        const run = await api(`/jobs/${j.id}/runs`, {
-                          method: "POST",
-                          body: {},
-                        });
-                        location.hash = `runs/${run.id}`;
-                      } catch (e) {
-                        notify(e.message);
-                      }
+                  ? button("Run ranking", () => {
+                      location.hash = "dashboard/" + j.id;
                     })
                   : null,
                 !j.archived

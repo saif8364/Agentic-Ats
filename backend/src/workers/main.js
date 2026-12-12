@@ -82,8 +82,8 @@ async function perform(task) {
     );
     if (!run || ["invalidated", "completed"].includes(run.status)) return;
     const { rows: candidates } = await pool.query(
-      "SELECT DISTINCT ON(r.candidate_id) r.* FROM resumes r JOIN candidates c ON c.id=r.candidate_id WHERE r.workspace_id=$1 AND r.status='ready' AND c.deleted_at IS NULL ORDER BY r.candidate_id,r.created_at DESC",
-      [task.workspace_id],
+      "SELECT DISTINCT ON(r.candidate_id) r.id,r.candidate_id,r.document FROM resumes r JOIN candidates c ON c.id=r.candidate_id WHERE r.workspace_id=$1 AND ($2::uuid[] IS NULL OR r.id=ANY($2)) AND r.status='ready' AND c.deleted_at IS NULL ORDER BY r.candidate_id,r.created_at DESC",
+      [task.workspace_id, run.resume_ids],
     );
     const index = await activeIndex(pool, store, config, task.workspace_id);
     const graph = buildWorkflow({
@@ -93,6 +93,8 @@ async function perform(task) {
           index.collection_name,
           (await embed([query]))[0],
           task.workspace_id,
+          50,
+          run.resume_ids,
         ),
       rank: async (id, signal) =>
         rankCandidate(

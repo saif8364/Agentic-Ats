@@ -10,10 +10,35 @@ import {
   notify,
   field,
 } from "../ui.js";
-function explanation(item) {
+import { date } from "../ui.js";
+function downloads(id, item) {
+  return el(
+    "div",
+    { class: "downloads" },
+    el(
+      "a",
+      {
+        href: "/api/v1/resumes/" + item.resume_id + "/file",
+        download: item.filename,
+      },
+      "Download resume",
+    ),
+    el(
+      "a",
+      {
+        href: "/api/v1/runs/" + id + "/rankings/" + item.id + "/report",
+        download: "",
+      },
+      "Match report (.docx)",
+    ),
+  );
+}
+function explanation(item, id) {
   return el(
     "div",
     {},
+    el("h3", {}, item.filename),
+    downloads(id, item),
     el("p", { class: "score" }, `${item.score.toFixed(1)} / 100`),
     el("p", { class: "muted" }, item.uncertainty),
     table(
@@ -40,11 +65,6 @@ function explanation(item) {
       ),
     ),
     el("p", { class: "muted" }, `Models: ${item.model_ids.join(", ")}`),
-    el(
-      "a",
-      { href: `/api/v1/resumes/${item.resume_id}/file` },
-      "Download original resume",
-    ),
   );
 }
 export async function runs(main, reload, id) {
@@ -52,8 +72,8 @@ export async function runs(main, reload, id) {
     const { items } = await api("/runs?limit=100");
     main.append(
       title(
-        "Agent workflows",
-        "Follow real processing stages, tools, and review checkpoints.",
+        "Rankings",
+        "Choose a job below to see its ranked resumes and download reports.",
         button("Refresh", reload, true),
       ),
       el(
@@ -61,10 +81,10 @@ export async function runs(main, reload, id) {
         { class: "panel" },
         items.length
           ? table(
-              ["Run", "Stage", "Status", "Attempts"],
+              ["Job post", "Date", "Status", "Attempts"],
               items.map((r) => [
-                el("a", { href: `#runs/${r.id}` }, r.id.slice(0, 8)),
-                r.stage.replaceAll("_", " "),
+                el("a", { href: `#runs/${r.id}` }, r.job_title),
+                date(r.created_at),
                 badge(r.status),
                 r.attempts,
               ]),
@@ -86,11 +106,11 @@ export async function runs(main, reload, id) {
     main.setAttribute("data-poll-run", "");
   main.append(
     title(
-      "Workflow review",
+      run.job_title,
       el(
         "span",
         { class: "run-meta" },
-        "Run " + id.slice(0, 8),
+        date(run.created_at),
         badge(run.status),
         run.stage !== run.status ? run.stage.replaceAll("_", " ") : null,
       ),
@@ -127,7 +147,7 @@ export async function runs(main, reload, id) {
           "div",
           {},
           table(
-            ["Criterion", items[0].id.slice(0, 8), items[1].id.slice(0, 8)],
+            ["Criterion", items[0].filename, items[1].filename],
             ["score", ...Object.keys(items[0].scores)].map((key) => [
               key,
               ...items.map((c) =>
@@ -147,25 +167,34 @@ export async function runs(main, reload, id) {
     },
     true,
   );
+  compare.disabled = true;
   const rows = rankings.items.map((item) => [
     el("input", {
       type: "checkbox",
-      "aria-label": `Compare candidate ${item.id.slice(0, 8)}`,
+      "aria-label": `Compare candidate ${item.filename}`,
       onchange: (e) => {
         if (e.target.checked) selected.set(item.id, item);
         else selected.delete(item.id);
+        compare.disabled = selected.size !== 2;
+        for (const box of main.querySelectorAll(".rankings input"))
+          box.disabled = selected.size === 2 && !box.checked;
       },
     }),
     item.rank,
-    item.id.slice(0, 8),
+    el(
+      "div",
+      { class: "candidate-file" },
+      el("strong", { class: "filename" }, item.filename),
+      downloads(id, item),
+    ),
     el("span", { class: "score" }, item.score.toFixed(1)),
     item.missing_must_have.join(", ") || "None identified",
     el(
       "div",
       { class: "actions" },
       button(
-        "Evidence",
-        () => dialog("Candidate explanation", explanation(item)),
+        "Why this score?",
+        () => dialog("Candidate explanation", explanation(item, id)),
         true,
       ),
       button("Propose decision", () => {
@@ -214,34 +243,38 @@ export async function runs(main, reload, id) {
   main.append(
     el(
       "section",
-      { class: "panel" },
+      { class: "panel rankings" },
       el(
         "div",
         { class: "panel-header" },
-        el("h2", {}, "Ranked shortlist"),
-        compare,
+        el("h2", {}, "Ranked resumes"),
+        rows.length > 1 ? compare : null,
       ),
       rows.length
         ? table(
             [
               "Compare",
               "Rank",
-              "Candidate",
+              "Resume & downloads",
               "Match score",
-              "Missing must-haves",
+              "Missing skills",
               "Review",
             ],
             rows,
           )
         : empty(
             "No published rankings",
-            "The worker will publish verified results when processing finishes.",
+            run.status === "invalidated"
+              ? "A resume was removed. Start a new ranking."
+              : run.status === "human_review"
+                ? "No matching resumes were found."
+                : "Results will appear here when processing finishes.",
           ),
     ),
     el(
-      "section",
+      "details",
       { class: "panel" },
-      el("h2", {}, "Execution trace"),
+      el("summary", {}, "Processing details"),
       traces.items.length
         ? table(
             ["Agent", "Tool", "Duration", "Status"],
@@ -254,7 +287,7 @@ export async function runs(main, reload, id) {
           )
         : empty(
             "Waiting for execution",
-            "Start the background worker to process queued runs.",
+            "Processing details will appear here.",
           ),
     ),
   );

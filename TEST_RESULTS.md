@@ -8,3 +8,5 @@
 - The latest live run with external fetches blocked processed five queries and 250 rerankings. Mean nDCG@10 moved from 0.91994 to 1, a relative 8.703% increase. Paired p = 1. Target unmet. Synthetic labels only. See evaluation/results/latest.json and evaluation/results/annotation-pool.csv. Measured p95 was 2830 ms per parse, 204 ms per retrieval, 201 ms per reranking. CPU and energy costs unmeasured. See evaluation/results/performance.json.
 
 Navigation update on 2026-12-12 passed 38 Vitest tests and all 3 Chromium tests. Checked eight SVG links, current page, mobile menu, Escape focus, navigation at 390px, and recruiter workflow. Inspected the desktop screenshot.
+
+Guided ranking update on 2026-12-12 passed syntax checks, 39 Vitest tests and 4 Chromium tests. Verified selection of two of three documents, exclusion of the third, original PDF name and byte equality, readable DOCX score report with job and page reference, direct dashboard job creation, Unicode DOCX filename preservation, automatic selection, and mobile results at 390px. Empty and unavailable selections are rejected.

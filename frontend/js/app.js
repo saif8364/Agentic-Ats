@@ -25,7 +25,7 @@ const links = [
   ["dashboard", "Overview"],
   ["jobs", "Jobs"],
   ["resumes", "Resumes"],
-  ["runs", "Agent workflows"],
+  ["runs", "Rankings"],
   ["approvals", "Human approvals"],
   ["models", "Model registry"],
   ["evaluation", "Evaluation"],
@@ -176,7 +176,11 @@ async function approvals(parent) {
         ? table(
             ["Candidate", "Action", "Reason", "Status", "Review"],
             items.map((a) => [
-              a.candidate_id.slice(0, 8),
+              el(
+                "a",
+                { href: "#runs/" + a.run_id },
+                a.original_name || "View result",
+              ),
               a.action,
               a.reason,
               badge(a.status),
@@ -333,7 +337,7 @@ async function render() {
     else if (page === "models") await models(content);
     else if (page === "privacy") await privacy(content);
     else if (page === "evaluation") await evaluation(content);
-    else await dashboard(content);
+    else await dashboard(content, id, user.role);
     if (generation === renderId) main.replaceChildren(content);
   } catch (error) {
     if (error.status === 401) {

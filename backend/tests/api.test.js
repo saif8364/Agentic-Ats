@@ -202,6 +202,19 @@ describe.skipIf(!enabled)("real PostgreSQL API", () => {
       ).status,
     ).toBe(409);
   });
+  it("rejects empty or unavailable resume selections without falling back to the workspace", async () => {
+    for (const [resume_ids, status] of [
+      [[], 400],
+      [[randomUUID()], 409],
+    ]) {
+      const r = await agent
+        .post("/api/v1/jobs/" + jobId + "/runs")
+        .set("Origin", origin)
+        .set("X-CSRF-Token", csrf)
+        .send({ resume_ids });
+      expect(r.status).toBe(status);
+    }
+  });
   it("rejects corrupt PDF uploads before durable ingestion", async () => {
     const r = await agent
       .post("/api/v1/resumes/upload")

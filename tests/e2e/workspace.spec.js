@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import mammoth from "mammoth";
 import { test, expect } from "@playwright/test";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
@@ -81,7 +83,7 @@ test("login, empty/real dashboard, job creation and model registry are accessibl
   await page.getByLabel("Password", { exact: true }).fill(password);
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
   await expect(
-    page.getByRole("heading", { name: "A clearer view of your next hire." }),
+    page.getByRole("heading", { name: "Rank resumes" }),
   ).toBeVisible();
   await page.getByRole("link", { name: "Jobs", exact: true }).click();
   await page.getByRole("button", { name: "+ Create a job" }).click();
@@ -130,11 +132,9 @@ test("login, empty/real dashboard, job creation and model registry are accessibl
   await page.keyboard.press("Escape");
   await expect(menu).toBeFocused();
   await menu.click();
-  await nav.getByRole("link", { name: "Agent workflows" }).click();
+  await nav.getByRole("link", { name: "Rankings" }).click();
   await expect(nav).toBeHidden();
-  await expect(
-    page.getByRole("heading", { name: "Agent workflows" }),
-  ).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Rankings" })).toBeVisible();
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth,
@@ -171,6 +171,7 @@ test("real recruiter journey: upload, hybrid ranking, evidence, comparison, huma
     .setInputFiles([
       path.resolve("evaluation/golden-set/documents/synthetic-001.pdf"),
       path.resolve("evaluation/golden-set/documents/synthetic-003.pdf"),
+      path.resolve("evaluation/golden-set/documents/synthetic-005.pdf"),
     ]);
   await expect
     .poll(
@@ -182,7 +183,7 @@ test("real recruiter journey: upload, hybrid ranking, evidence, comparison, huma
       },
       { timeout: 90000, intervals: [2000] },
     )
-    .toBeGreaterThanOrEqual(2);
+    .toBeGreaterThanOrEqual(3);
   await page.getByRole("link", { name: "Jobs", exact: true }).click();
   await page.getByRole("button", { name: "+ Create a job" }).click();
   const job = `Synthetic journey ${Date.now()}`;
@@ -217,11 +218,61 @@ test("real recruiter journey: upload, hybrid ranking, evidence, comparison, huma
     .filter({ has: page.getByRole("cell", { name: job, exact: true }) })
     .getByRole("button", { name: "Run ranking" })
     .click();
+  await expect(page.getByLabel("Job post")).toHaveValue(/.+/);
   await expect(
-    page.getByRole("button", { name: "Evidence", exact: true }).first(),
+    page.getByRole("button", { name: "Rank resumes" }),
+  ).toBeDisabled();
+  await page.getByLabel(/synthetic-001.pdf/).check();
+  await page.getByLabel(/synthetic-003.pdf/).check();
+  await page.screenshot({ path: "test-results/choose.png", fullPage: true });
+  await page.getByRole("button", { name: "Rank resumes" }).click();
+  await expect(
+    page.getByRole("button", { name: "Why this score?", exact: true }).first(),
   ).toBeVisible({ timeout: 120000 });
+  await expect(page.locator(".candidate-file")).toHaveCount(2);
+  await expect(page.getByText("synthetic-005.pdf")).toHaveCount(0);
+  const row = page
+    .locator(".candidate-file")
+    .filter({ hasText: "synthetic-001.pdf" });
+  async function download(label) {
+    const received = page.waitForEvent("download");
+    await row.getByRole("link", { name: label }).click();
+    const file = await received;
+    return {
+      name: file.suggestedFilename(),
+      buffer: await readFile(await file.path()),
+    };
+  }
+  const original = await download("Download resume");
+  expect(original.name).toBe("synthetic-001.pdf");
+  expect(
+    original.buffer.equals(
+      await readFile("evaluation/golden-set/documents/synthetic-001.pdf"),
+    ),
+  ).toBe(true);
+  const report = await download("Match report");
+  expect(report.name).toBe("synthetic-001 - Match report.docx");
+  const { value } = await mammoth.extractRawText({ buffer: report.buffer });
+  expect(value).toContain(job);
+  expect(value).toContain("Page 1");
+  expect(value).toContain("Required skills");
+  await page.screenshot({ path: "test-results/results.png", fullPage: true });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(
+    page.getByRole("link", { name: "Match report (.docx)" }).first(),
+  ).toBeVisible();
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+  await page.screenshot({
+    path: "test-results/mobile-results.png",
+    fullPage: true,
+  });
+  await page.setViewportSize({ width: 1280, height: 720 });
   await page
-    .getByRole("button", { name: "Evidence", exact: true })
+    .getByRole("button", { name: "Why this score?", exact: true })
     .first()
     .click();
   await expect(
@@ -263,4 +314,50 @@ test("real recruiter journey: upload, hybrid ranking, evidence, comparison, huma
   ).toBeVisible();
   await page.getByRole("link", { name: "Overview", exact: true }).click();
   await page.screenshot({ path: "test-results/dashboard.png", fullPage: true });
+});
+
+test("dashboard adds a new job and automatically selects an uploaded Word resume by its original name", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.getByLabel("Email address").fill(email);
+  await page.getByLabel("Password", { exact: true }).fill(password);
+  await page.getByRole("button", { name: "Sign in", exact: true }).click();
+  await page.getByRole("button", { name: "+ New job" }).click();
+  await page.getByLabel("Job title").fill("Data analyst");
+  await page
+    .getByLabel("Job description")
+    .fill("Analyze financial records using SQL.");
+  await page.getByLabel("Required skills").fill("SQL");
+  await page.getByRole("checkbox", { name: /I reviewed/ }).check();
+  await page.getByRole("button", { name: "Create job", exact: true }).click();
+  await expect(page.locator("select option:checked")).toHaveText(
+    "Data analyst",
+  );
+  const name = "Zo\u00eb Khan - CV.docx";
+  const buffer = await readFile(
+    "evaluation/golden-set/documents/synthetic-002.docx",
+  );
+  await page
+    .locator("#resume-files")
+    .setInputFiles({
+      name,
+      mimeType:
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      buffer,
+    });
+  await expect(page.getByLabel(name)).toBeChecked();
+  await expect(page.getByRole("button", { name: "Rank resumes" })).toBeEnabled({
+    timeout: 45000,
+  });
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+  await page.screenshot({
+    path: "test-results/mobile-dashboard.png",
+    fullPage: true,
+  });
 });

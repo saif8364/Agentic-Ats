@@ -8,3 +8,6 @@ Read README.md for commands, TEST_RESULTS.md for checks and docs/RUBRIC_COMPLIAN
 
 ## Navigation update
 Replaced corrupted glyphs with local SVG icons, simplified navigation and account controls, and added a mobile menu. Workflow review now shows a single status and polls only active runs.
+
+## Guided ranking and downloads
+Applied migration 003. The dashboard supports creating or selecting a job, uploading and selecting resumes, tracking processing, and ranking only the selected IDs. Names stay separate from scoring and are cleared on erasure. Results offer original documents and a Word explanation from the saved job and ranking. Re-uploading identical bytes can restore a missing legacy filename. Existing names take precedence for duplicates.
