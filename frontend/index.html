@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Meridian · Recruitment workspace</title>
+    <link rel="stylesheet" href="/css/app.css" />
+    <script type="module" src="/js/app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div id="shell">
+      <aside>
+        <a class="brand" href="#dashboard"
+          ><span class="brand-mark">m</span>meridian<span class="brand-dot"
+            >.</span
+          ></a
+        >
+        <p class="workspace-label">RECRUITMENT WORKSPACE</p>
+        <nav aria-label="Primary navigation" id="navigation"></nav>
+        <div class="sidebar-note">
+          <span class="status-dot"></span>Human judgment, supported.
+          <p>Evidence informs every recommendation. You make the decision.</p>
+        </div>
+        <div id="account"></div>
+      </aside>
+      <div class="workspace">
+        <header>
+          <span class="breadcrumb"
+            >Workspace <span>/</span> <span id="page-name">Overview</span></span
+          ><span class="header-tag">LOCAL WORKSPACE</span>
+        </header>
+        <main id="main" tabindex="-1"></main>
+        <footer>
+          Meridian ATS
+          <span>Evidence-led recruitment · Human approval required</span>
+        </footer>
+      </div>
+    </div>
+    <div id="notification" role="status" aria-live="polite"></div>
+    <dialog id="detail-dialog">
+      <div class="dialog-top">
+        <h2 id="dialog-title">Details</h2>
+        <button type="button" id="close-dialog" class="secondary">Close</button>
+      </div>
+      <div id="dialog-content"></div>
+    </dialog>
+  </body>
+</html>

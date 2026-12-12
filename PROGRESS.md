@@ -1,0 +1,7 @@
+# Implementation checkpoint - 2026-12-12
+
+The native Windows application runs with PostgreSQL 18, Chroma 1.5.5, Node 24, cached MiniLM embeddings and a local cross encoder. The supplied connection and generated login remain private in .env. The separately named semester PDF was unavailable. project.md is the working brief.
+
+Implemented the Express API, database migrations, controlled provisioning, audited sessions and decisions, PDF/DOCX and scanned ingestion, retrieval, LangGraph workflow, worker, recruiter pages and synthetic evaluation. The latest work connected job draft extraction and correction to the browser, guarded against stale updates, made CSRF stable across tabs, isolated browser fixtures, excluded review notes and personal lines from scoring, and fixed partial word matches. Restart a previous deployment and sign in again after the CSRF change. Rebuild older indexes to apply updated redaction.
+
+Read README.md for commands, TEST_RESULTS.md for checks and docs/RUBRIC_COMPLIANCE.md for open gates. Next priorities are richer structured extraction, retention and account controls, comprehensive tool registration, model provenance, fault recovery, broader UI and fairness testing and independent judgments. Native Ollama is unavailable on this installation. A clean restore and fully disconnected demonstration remain unverified. No release tag, human contributions or video claimed.

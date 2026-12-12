@@ -1,0 +1,28 @@
+{
+  "corpus": 50,
+  "queries": 5,
+  "latency": {
+    "parse": {
+      "count": 50,
+      "p50_ms": 21.936999999999898,
+      "p95_ms": 2830.318800000001
+    },
+    "retrieve": {
+      "count": 5,
+      "p50_ms": 94.50310000000172,
+      "p95_ms": 204.08309999999983
+    },
+    "rerank": {
+      "count": 250,
+      "p50_ms": 34.3666000000012,
+      "p95_ms": 201.32300000000032
+    }
+  },
+  "model_api_cost": 0,
+  "hardware_energy_cost": null,
+  "model_ids": [
+    "Xenova/all-MiniLM-L6-v2",
+    "Xenova/ms-marco-MiniLM-L-6-v2"
+  ],
+  "notes": "Synthetic corpus; local CPU inference. No paid API requests. Whole-document dense ablation; production indexes chunks."
+}

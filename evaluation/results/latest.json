@@ -1,0 +1,227 @@
+{
+  "provenance": "synthetic-development",
+  "queries": [
+    {
+      "id": "Backend engineer",
+      "bm25": {
+        "recall": 1,
+        "ndcg": 1,
+        "mrr": 1
+      },
+      "dense": {
+        "recall": 1,
+        "ndcg": 1,
+        "mrr": 1
+      },
+      "hybrid": {
+        "recall": 1,
+        "ndcg": 1,
+        "mrr": 1
+      },
+      "reranked": {
+        "recall": 1,
+        "ndcg": 1,
+        "mrr": 1
+      }
+    },
+    {
+      "id": "Data analyst",
+      "bm25": {
+        "recall": 1,
+        "ndcg": 0.599685781641783,
+        "mrr": 1
+      },
+      "dense": {
+        "recall": 1,
+        "ndcg": 1,
+        "mrr": 1
+      },
+      "hybrid": {
+        "recall": 1,
+        "ndcg": 1,
+        "mrr": 1
+      },
+      "reranked": {
+        "recall": 1,
+        "ndcg": 1,
+        "mrr": 1
+      }
+    },
+    {
+      "id": "Frontend developer",
+      "bm25": {
+        "recall": 1,
+        "ndcg": 1,
+        "mrr": 1
+      },
+      "dense": {
+        "recall": 1,
+        "ndcg": 1,
+        "mrr": 1
+      },
+      "hybrid": {
+        "recall": 1,
+        "ndcg": 1,
+        "mrr": 1
+      },
+      "reranked": {
+        "recall": 1,
+        "ndcg": 1,
+        "mrr": 1
+      }
+    },
+    {
+      "id": "Java engineer",
+      "bm25": {
+        "recall": 1,
+        "ndcg": 1,
+        "mrr": 1
+      },
+      "dense": {
+        "recall": 1,
+        "ndcg": 1,
+        "mrr": 1
+      },
+      "hybrid": {
+        "recall": 1,
+        "ndcg": 1,
+        "mrr": 1
+      },
+      "reranked": {
+        "recall": 1,
+        "ndcg": 1,
+        "mrr": 1
+      }
+    },
+    {
+      "id": "Cloud engineer",
+      "bm25": {
+        "recall": 1,
+        "ndcg": 1,
+        "mrr": 1
+      },
+      "dense": {
+        "recall": 1,
+        "ndcg": 1,
+        "mrr": 1
+      },
+      "hybrid": {
+        "recall": 1,
+        "ndcg": 1,
+        "mrr": 1
+      },
+      "reranked": {
+        "recall": 1,
+        "ndcg": 1,
+        "mrr": 1
+      }
+    }
+  ],
+  "summary": {
+    "bm25": {
+      "recall": {
+        "mean": 1,
+        "lower": 1,
+        "upper": 1,
+        "iterations": 2000,
+        "seed": 42
+      },
+      "ndcg": {
+        "mean": 0.9199371563283567,
+        "lower": 0.7598114689850697,
+        "upper": 1,
+        "iterations": 2000,
+        "seed": 42
+      },
+      "mrr": {
+        "mean": 1,
+        "lower": 1,
+        "upper": 1,
+        "iterations": 2000,
+        "seed": 42
+      }
+    },
+    "dense": {
+      "recall": {
+        "mean": 1,
+        "lower": 1,
+        "upper": 1,
+        "iterations": 2000,
+        "seed": 42
+      },
+      "ndcg": {
+        "mean": 1,
+        "lower": 1,
+        "upper": 1,
+        "iterations": 2000,
+        "seed": 42
+      },
+      "mrr": {
+        "mean": 1,
+        "lower": 1,
+        "upper": 1,
+        "iterations": 2000,
+        "seed": 42
+      }
+    },
+    "hybrid": {
+      "recall": {
+        "mean": 1,
+        "lower": 1,
+        "upper": 1,
+        "iterations": 2000,
+        "seed": 42
+      },
+      "ndcg": {
+        "mean": 1,
+        "lower": 1,
+        "upper": 1,
+        "iterations": 2000,
+        "seed": 42
+      },
+      "mrr": {
+        "mean": 1,
+        "lower": 1,
+        "upper": 1,
+        "iterations": 2000,
+        "seed": 42
+      }
+    },
+    "reranked": {
+      "recall": {
+        "mean": 1,
+        "lower": 1,
+        "upper": 1,
+        "iterations": 2000,
+        "seed": 42
+      },
+      "ndcg": {
+        "mean": 1,
+        "lower": 1,
+        "upper": 1,
+        "iterations": 2000,
+        "seed": 42
+      },
+      "mrr": {
+        "mean": 1,
+        "lower": 1,
+        "upper": 1,
+        "iterations": 2000,
+        "seed": 42
+      }
+    }
+  },
+  "relative_ndcg_improvement_percent": 8.703077500553325,
+  "significance": {
+    "difference": 0.0800628436716434,
+    "p_value": 1,
+    "iterations": 10000,
+    "seed": 42,
+    "test": "two-sided paired sign permutation"
+  },
+  "target_met": false,
+  "limitations": [
+    "Unjudged results are treated as zero relevance; use pooled judgments.",
+    "Statistical results do not establish fairness or parsing quality."
+  ]
+}

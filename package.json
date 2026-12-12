@@ -1,0 +1,62 @@
+{
+  "name": "advanced-agentic-ats",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "node --watch --env-file-if-exists=.env backend/src/server.js",
+    "start": "node --env-file-if-exists=.env backend/src/server.js",
+    "worker": "node --env-file-if-exists=.env backend/src/workers/main.js",
+    "services:check": "node --env-file-if-exists=.env scripts/services-check.js",
+    "db:migrate": "node --env-file-if-exists=.env scripts/migrate.js",
+    "db:seed": "node --env-file-if-exists=.env scripts/seed.js",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "evaluate": "node scripts/evaluate.js",
+    "vector:init": "node --env-file-if-exists=.env scripts/vector.js",
+    "vector:rebuild": "node --env-file-if-exists=.env scripts/vector.js --rebuild",
+    "models:prepare": "node --env-file-if-exists=.env scripts/prepare-models.js",
+    "golden:generate": "node scripts/generate-golden.js",
+    "evaluate:parsing": "node --env-file-if-exists=.env scripts/evaluate-parsing.js",
+    "evaluate:live": "node --env-file-if-exists=.env scripts/evaluate-live.js",
+    "check": "node scripts/check-syntax.js",
+    "test:integration": "node scripts/test-integration.js",
+    "outbox:reconcile": "node --env-file-if-exists=.env scripts/reconcile.js",
+    "api:export": "node scripts/export-api.js",
+    "chroma": "node scripts/chroma.js"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "4.3.2",
+    "@langchain/core": "1.5.4",
+    "@langchain/langgraph": "1.8.0",
+    "@langchain/langgraph-checkpoint-postgres": "1.2.0",
+    "@napi-rs/canvas": "1.2.1",
+    "bcryptjs": "3.0.3",
+    "chromadb": "3.5.0",
+    "cookie-parser": "1.4.7",
+    "express": "5.3.0",
+    "express-rate-limit": "8.7.6",
+    "helmet": "9.0.0",
+    "jsonwebtoken": "9.0.3",
+    "mammoth": "1.13.1",
+    "multer": "2.5.0",
+    "pdfjs-dist": "6.5.438",
+    "pg": "8.23.1",
+    "pino": "10.4.0",
+    "swagger-ui-express": "5.0.1",
+    "tesseract.js": "7.0.0",
+    "yauzl": "3.4.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "docx": "9.16.2",
+    "pdf-lib": "1.17.1",
+    "prettier": "3.9.6",
+    "supertest": "7.3.2",
+    "vitest": "5.1.2"
+  }
+}

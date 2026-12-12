@@ -1,0 +1,712 @@
+[
+  {
+    "id": "synthetic-001",
+    "file": "evaluation/golden-set/documents/synthetic-001.pdf",
+    "format": "pdf",
+    "scanned": false,
+    "expected_skills": [
+      "nodejs",
+      "javascript",
+      "postgresql",
+      "express"
+    ],
+    "role": "Backend engineer",
+    "provenance": "synthetic-template-development",
+    "split": "held-out-template"
+  },
+  {
+    "id": "synthetic-002",
+    "file": "evaluation/golden-set/documents/synthetic-002.docx",
+    "format": "docx",
+    "scanned": false,
+    "expected_skills": [
+      "python",
+      "sql"
+    ],
+    "role": "Data analyst",
+    "provenance": "synthetic-template-development",
+    "split": "development"
+  },
+  {
+    "id": "synthetic-003",
+    "file": "evaluation/golden-set/documents/synthetic-003.pdf",
+    "format": "pdf",
+    "scanned": false,
+    "expected_skills": [
+      "javascript",
+      "html",
+      "css",
+      "react"
+    ],
+    "role": "Frontend developer",
+    "provenance": "synthetic-template-development",
+    "split": "development"
+  },
+  {
+    "id": "synthetic-004",
+    "file": "evaluation/golden-set/documents/synthetic-004.docx",
+    "format": "docx",
+    "scanned": false,
+    "expected_skills": [
+      "java",
+      "sql",
+      "git"
+    ],
+    "role": "Java engineer",
+    "provenance": "synthetic-template-development",
+    "split": "development"
+  },
+  {
+    "id": "synthetic-005",
+    "file": "evaluation/golden-set/documents/synthetic-005.pdf",
+    "format": "pdf",
+    "scanned": false,
+    "expected_skills": [
+      "python",
+      "aws",
+      "git"
+    ],
+    "role": "Cloud engineer",
+    "provenance": "synthetic-template-development",
+    "split": "development"
+  },
+  {
+    "id": "synthetic-006",
+    "file": "evaluation/golden-set/documents/synthetic-006.docx",
+    "format": "docx",
+    "scanned": false,
+    "expected_skills": [
+      "nodejs",
+      "javascript",
+      "postgresql",
+      "express"
+    ],
+    "role": "Backend engineer",
+    "provenance": "synthetic-template-development",
+    "split": "held-out-template"
+  },
+  {
+    "id": "synthetic-007",
+    "file": "evaluation/golden-set/documents/synthetic-007.pdf",
+    "format": "pdf",
+    "scanned": false,
+    "expected_skills": [
+      "python",
+      "sql"
+    ],
+    "role": "Data analyst",
+    "provenance": "synthetic-template-development",
+    "split": "development"
+  },
+  {
+    "id": "synthetic-008",
+    "file": "evaluation/golden-set/documents/synthetic-008.docx",
+    "format": "docx",
+    "scanned": false,
+    "expected_skills": [
+      "javascript",
+      "html",
+      "css",
+      "react"
+    ],
+    "role": "Frontend developer",
+    "provenance": "synthetic-template-development",
+    "split": "development"
+  },
+  {
+    "id": "synthetic-009",
+    "file": "evaluation/golden-set/documents/synthetic-009.pdf",
+    "format": "pdf",
+    "scanned": false,
+    "expected_skills": [
+      "java",
+      "sql",
+      "git"
+    ],
+    "role": "Java engineer",
+    "provenance": "synthetic-template-development",
+    "split": "development"
+  },
+  {
+    "id": "synthetic-010",
+    "file": "evaluation/golden-set/documents/synthetic-010.docx",
+    "format": "docx",
+    "scanned": false,
+    "expected_skills": [
+      "python",
+      "aws",
+      "git"
+    ],
+    "role": "Cloud engineer",
+    "provenance": "synthetic-template-development",
+    "split": "development"
+  },
+  {
+    "id": "synthetic-011",
+    "file": "evaluation/golden-set/documents/synthetic-011.pdf",
+    "format": "pdf",
+    "scanned": false,
+    "expected_skills": [
+      "nodejs",
+      "javascript",
+      "postgresql",
+      "express"
+    ],
+    "role": "Backend engineer",
+    "provenance": "synthetic-template-development",
+    "split": "held-out-template"
+  },
+  {
+    "id": "synthetic-012",
+    "file": "evaluation/golden-set/documents/synthetic-012.docx",
+    "format": "docx",
+    "scanned": false,
+    "expected_skills": [
+      "python",
+      "sql"
+    ],
+    "role": "Data analyst",
+    "provenance": "synthetic-template-development",
+    "split": "development"
+  },
+  {
+    "id": "synthetic-013",
+    "file": "evaluation/golden-set/documents/synthetic-013.pdf",
+    "format": "pdf",
+    "scanned": false,
+    "expected_skills": [
+      "javascript",
+      "html",
+      "css",
+      "react"
+    ],
+    "role": "Frontend developer",
+    "provenance": "synthetic-template-development",
+    "split": "development"
+  },
+  {
+    "id": "synthetic-014",
+    "file": "evaluation/golden-set/documents/synthetic-014.docx",
+    "format": "docx",
+    "scanned": false,
+    "expected_skills": [
+      "java",
+      "sql",
+      "git"
+    ],
+    "role": "Java engineer",
+    "provenance": "synthetic-template-development",
+    "split": "development"
+  },
+  {
+    "id": "synthetic-015",
+    "file": "evaluation/golden-set/documents/synthetic-015.pdf",
+    "format": "pdf",
+    "scanned": false,
+    "expected_skills": [
+      "python",
+      "aws",
+      "git"
+    ],
+    "role": "Cloud engineer",
+    "provenance": "synthetic-template-development",
+    "split": "development"
+  },
+  {
+    "id": "synthetic-016",
+    "file": "evaluation/golden-set/documents/synthetic-016.docx",
+    "format": "docx",
+    "scanned": false,
+    "expected_skills": [
+      "nodejs",
+      "javascript",
+      "postgresql",
+      "express"
+    ],
+    "role": "Backend engineer",
+    "provenance": "synthetic-template-development",
+    "split": "held-out-template"
+  },
+  {
+    "id": "synthetic-017",
+    "file": "evaluation/golden-set/documents/synthetic-017.pdf",
+    "format": "pdf",
+    "scanned": false,
+    "expected_skills": [
+      "python",
+      "sql"
+    ],
+    "role": "Data analyst",
+    "provenance": "synthetic-template-development",
+    "split": "development"
+  },
+  {
+    "id": "synthetic-018",
+    "file": "evaluation/golden-set/documents/synthetic-018.docx",
+    "format": "docx",
+    "scanned": false,
+    "expected_skills": [
+      "javascript",
+      "html",
+      "css",
+      "react"
+    ],
+    "role": "Frontend developer",
+    "provenance": "synthetic-template-development",
+    "split": "development"
+  },
+  {
+    "id": "synthetic-019",
+    "file": "evaluation/golden-set/documents/synthetic-019.pdf",
+    "format": "pdf",
+    "scanned": false,
+    "expected_skills": [
+      "java",
+      "sql",
+      "git"
+    ],
+    "role": "Java engineer",
+    "provenance": "synthetic-template-development",
+    "split": "development"
+  },
+  {
+    "id": "synthetic-020",
+    "file": "evaluation/golden-set/documents/synthetic-020.docx",
+    "format": "docx",
+    "scanned": false,
+    "expected_skills": [
+      "python",
+      "aws",
+      "git"
+    ],
+    "role": "Cloud engineer",
+    "provenance": "synthetic-template-development",
+    "split": "development"
+  },
+  {
+    "id": "synthetic-021",
+    "file": "evaluation/golden-set/documents/synthetic-021.pdf",
+    "format": "pdf",
+    "scanned": false,
+    "expected_skills": [
+      "nodejs",
+      "javascript",
+      "postgresql",
+      "express"
+    ],
+    "role": "Backend engineer",
+    "provenance": "synthetic-template-development",
+    "split": "held-out-template"
+  },
+  {
+    "id": "synthetic-022",
+    "file": "evaluation/golden-set/documents/synthetic-022.docx",
+    "format": "docx",
+    "scanned": false,
+    "expected_skills": [
+      "python",
+      "sql"
+    ],
+    "role": "Data analyst",
+    "provenance": "synthetic-template-development",
+    "split": "development"
+  },
+  {
+    "id": "synthetic-023",
+    "file": "evaluation/golden-set/documents/synthetic-023.pdf",
+    "format": "pdf",
+    "scanned": false,
+    "expected_skills": [
+      "javascript",
+      "html",
+      "css",
+      "react"
+    ],
+    "role": "Frontend developer",
+    "provenance": "synthetic-template-development",
+    "split": "development"
+  },
+  {
+    "id": "synthetic-024",
+    "file": "evaluation/golden-set/documents/synthetic-024.docx",
+    "format": "docx",
+    "scanned": false,
+    "expected_skills": [
+      "java",
+      "sql",
+      "git"
+    ],
+    "role": "Java engineer",
+    "provenance": "synthetic-template-development",
+    "split": "development"
+  },
+  {
+    "id": "synthetic-025",
+    "file": "evaluation/golden-set/documents/synthetic-025.pdf",
+    "format": "pdf",
+    "scanned": false,
+    "expected_skills": [
+      "python",
+      "aws",
+      "git"
+    ],
+    "role": "Cloud engineer",
+    "provenance": "synthetic-template-development",
+    "split": "development"
+  },
+  {
+    "id": "synthetic-026",
+    "file": "evaluation/golden-set/documents/synthetic-026.docx",
+    "format": "docx",
+    "scanned": false,
+    "expected_skills": [
+      "nodejs",
+      "javascript",
+      "postgresql",
+      "express"
+    ],
+    "role": "Backend engineer",
+    "provenance": "synthetic-template-development",
+    "split": "held-out-template"
+  },
+  {
+    "id": "synthetic-027",
+    "file": "evaluation/golden-set/documents/synthetic-027.pdf",
+    "format": "pdf",
+    "scanned": false,
+    "expected_skills": [
+      "python",
+      "sql"
+    ],
+    "role": "Data analyst",
+    "provenance": "synthetic-template-development",
+    "split": "development"
+  },
+  {
+    "id": "synthetic-028",
+    "file": "evaluation/golden-set/documents/synthetic-028.docx",
+    "format": "docx",
+    "scanned": false,
+    "expected_skills": [
+      "javascript",
+      "html",
+      "css",
+      "react"
+    ],
+    "role": "Frontend developer",
+    "provenance": "synthetic-template-development",
+    "split": "development"
+  },
+  {
+    "id": "synthetic-029",
+    "file": "evaluation/golden-set/documents/synthetic-029.pdf",
+    "format": "pdf",
+    "scanned": false,
+    "expected_skills": [
+      "java",
+      "sql",
+      "git"
+    ],
+    "role": "Java engineer",
+    "provenance": "synthetic-template-development",
+    "split": "development"
+  },
+  {
+    "id": "synthetic-030",
+    "file": "evaluation/golden-set/documents/synthetic-030.docx",
+    "format": "docx",
+    "scanned": false,
+    "expected_skills": [
+      "python",
+      "aws",
+      "git"
+    ],
+    "role": "Cloud engineer",
+    "provenance": "synthetic-template-development",
+    "split": "development"
+  },
+  {
+    "id": "synthetic-031",
+    "file": "evaluation/golden-set/documents/synthetic-031.pdf",
+    "format": "pdf",
+    "scanned": false,
+    "expected_skills": [
+      "nodejs",
+      "javascript",
+      "postgresql",
+      "express"
+    ],
+    "role": "Backend engineer",
+    "provenance": "synthetic-template-development",
+    "split": "held-out-template"
+  },
+  {
+    "id": "synthetic-032",
+    "file": "evaluation/golden-set/documents/synthetic-032.docx",
+    "format": "docx",
+    "scanned": false,
+    "expected_skills": [
+      "python",
+      "sql"
+    ],
+    "role": "Data analyst",
+    "provenance": "synthetic-template-development",
+    "split": "development"
+  },
+  {
+    "id": "synthetic-033",
+    "file": "evaluation/golden-set/documents/synthetic-033.pdf",
+    "format": "pdf",
+    "scanned": false,
+    "expected_skills": [
+      "javascript",
+      "html",
+      "css",
+      "react"
+    ],
+    "role": "Frontend developer",
+    "provenance": "synthetic-template-development",
+    "split": "development"
+  },
+  {
+    "id": "synthetic-034",
+    "file": "evaluation/golden-set/documents/synthetic-034.docx",
+    "format": "docx",
+    "scanned": false,
+    "expected_skills": [
+      "java",
+      "sql",
+      "git"
+    ],
+    "role": "Java engineer",
+    "provenance": "synthetic-template-development",
+    "split": "development"
+  },
+  {
+    "id": "synthetic-035",
+    "file": "evaluation/golden-set/documents/synthetic-035.pdf",
+    "format": "pdf",
+    "scanned": false,
+    "expected_skills": [
+      "python",
+      "aws",
+      "git"
+    ],
+    "role": "Cloud engineer",
+    "provenance": "synthetic-template-development",
+    "split": "development"
+  },
+  {
+    "id": "synthetic-036",
+    "file": "evaluation/golden-set/documents/synthetic-036.docx",
+    "format": "docx",
+    "scanned": false,
+    "expected_skills": [
+      "nodejs",
+      "javascript",
+      "postgresql",
+      "express"
+    ],
+    "role": "Backend engineer",
+    "provenance": "synthetic-template-development",
+    "split": "held-out-template"
+  },
+  {
+    "id": "synthetic-037",
+    "file": "evaluation/golden-set/documents/synthetic-037.pdf",
+    "format": "pdf",
+    "scanned": false,
+    "expected_skills": [
+      "python",
+      "sql"
+    ],
+    "role": "Data analyst",
+    "provenance": "synthetic-template-development",
+    "split": "development"
+  },
+  {
+    "id": "synthetic-038",
+    "file": "evaluation/golden-set/documents/synthetic-038.docx",
+    "format": "docx",
+    "scanned": false,
+    "expected_skills": [
+      "javascript",
+      "html",
+      "css",
+      "react"
+    ],
+    "role": "Frontend developer",
+    "provenance": "synthetic-template-development",
+    "split": "development"
+  },
+  {
+    "id": "synthetic-039",
+    "file": "evaluation/golden-set/documents/synthetic-039.pdf",
+    "format": "pdf",
+    "scanned": false,
+    "expected_skills": [
+      "java",
+      "sql",
+      "git"
+    ],
+    "role": "Java engineer",
+    "provenance": "synthetic-template-development",
+    "split": "development"
+  },
+  {
+    "id": "synthetic-040",
+    "file": "evaluation/golden-set/documents/synthetic-040.docx",
+    "format": "docx",
+    "scanned": false,
+    "expected_skills": [
+      "python",
+      "aws",
+      "git"
+    ],
+    "role": "Cloud engineer",
+    "provenance": "synthetic-template-development",
+    "split": "development"
+  },
+  {
+    "id": "synthetic-041",
+    "file": "evaluation/golden-set/documents/synthetic-041.pdf",
+    "format": "pdf",
+    "scanned": false,
+    "expected_skills": [
+      "nodejs",
+      "javascript",
+      "postgresql",
+      "express"
+    ],
+    "role": "Backend engineer",
+    "provenance": "synthetic-template-development",
+    "split": "held-out-template"
+  },
+  {
+    "id": "synthetic-042",
+    "file": "evaluation/golden-set/documents/synthetic-042.docx",
+    "format": "docx",
+    "scanned": false,
+    "expected_skills": [
+      "python",
+      "sql"
+    ],
+    "role": "Data analyst",
+    "provenance": "synthetic-template-development",
+    "split": "development"
+  },
+  {
+    "id": "synthetic-043",
+    "file": "evaluation/golden-set/documents/synthetic-043.pdf",
+    "format": "pdf",
+    "scanned": false,
+    "expected_skills": [
+      "javascript",
+      "html",
+      "css",
+      "react"
+    ],
+    "role": "Frontend developer",
+    "provenance": "synthetic-template-development",
+    "split": "development"
+  },
+  {
+    "id": "synthetic-044",
+    "file": "evaluation/golden-set/documents/synthetic-044.docx",
+    "format": "docx",
+    "scanned": false,
+    "expected_skills": [
+      "java",
+      "sql",
+      "git"
+    ],
+    "role": "Java engineer",
+    "provenance": "synthetic-template-development",
+    "split": "development"
+  },
+  {
+    "id": "synthetic-045",
+    "file": "evaluation/golden-set/documents/synthetic-045.pdf",
+    "format": "pdf",
+    "scanned": false,
+    "expected_skills": [
+      "python",
+      "aws",
+      "git"
+    ],
+    "role": "Cloud engineer",
+    "provenance": "synthetic-template-development",
+    "split": "development"
+  },
+  {
+    "id": "synthetic-046",
+    "file": "evaluation/golden-set/documents/synthetic-046.pdf",
+    "format": "pdf",
+    "scanned": true,
+    "expected_skills": [
+      "nodejs",
+      "javascript",
+      "postgresql",
+      "express"
+    ],
+    "role": "Backend engineer",
+    "provenance": "synthetic-template-development",
+    "split": "held-out-template"
+  },
+  {
+    "id": "synthetic-047",
+    "file": "evaluation/golden-set/documents/synthetic-047.pdf",
+    "format": "pdf",
+    "scanned": true,
+    "expected_skills": [
+      "python",
+      "sql"
+    ],
+    "role": "Data analyst",
+    "provenance": "synthetic-template-development",
+    "split": "development"
+  },
+  {
+    "id": "synthetic-048",
+    "file": "evaluation/golden-set/documents/synthetic-048.pdf",
+    "format": "pdf",
+    "scanned": true,
+    "expected_skills": [
+      "javascript",
+      "html",
+      "css",
+      "react"
+    ],
+    "role": "Frontend developer",
+    "provenance": "synthetic-template-development",
+    "split": "development"
+  },
+  {
+    "id": "synthetic-049",
+    "file": "evaluation/golden-set/documents/synthetic-049.pdf",
+    "format": "pdf",
+    "scanned": true,
+    "expected_skills": [
+      "java",
+      "sql",
+      "git"
+    ],
+    "role": "Java engineer",
+    "provenance": "synthetic-template-development",
+    "split": "development"
+  },
+  {
+    "id": "synthetic-050",
+    "file": "evaluation/golden-set/documents/synthetic-050.pdf",
+    "format": "pdf",
+    "scanned": true,
+    "expected_skills": [
+      "python",
+      "aws",
+      "git"
+    ],
+    "role": "Cloud engineer",
+    "provenance": "synthetic-template-development",
+    "split": "development"
+  }
+]
