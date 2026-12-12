@@ -118,6 +118,28 @@ test("login, empty/real dashboard, job creation and model registry are accessibl
     path: "test-results/workspace-desktop.png",
     fullPage: true,
   });
+  const nav = page.getByRole("navigation");
+  await expect(nav.locator('a[aria-current="page"]')).toHaveText(
+    "Model registry",
+  );
+  await expect(nav.locator("a svg")).toHaveCount(8);
+  await page.setViewportSize({ width: 390, height: 844 });
+  const menu = page.locator("#menu-toggle");
+  await menu.click();
+  await expect(page.getByRole("button", { name: "Sign out" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeFocused();
+  await menu.click();
+  await nav.getByRole("link", { name: "Agent workflows" }).click();
+  await expect(nav).toBeHidden();
+  await expect(
+    page.getByRole("heading", { name: "Agent workflows" }),
+  ).toBeVisible();
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
 });
 test("mobile login fits without horizontal overflow", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });

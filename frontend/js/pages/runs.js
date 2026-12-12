@@ -64,14 +64,14 @@ export async function runs(main, reload, id) {
               ["Run", "Stage", "Status", "Attempts"],
               items.map((r) => [
                 el("a", { href: `#runs/${r.id}` }, r.id.slice(0, 8)),
-                r.stage,
+                r.stage.replaceAll("_", " "),
                 badge(r.status),
                 r.attempts,
               ]),
             )
           : empty(
               "No workflows yet",
-              "Start a ranking run from an reviewed job.",
+              "Start a ranking run from a reviewed job.",
             ),
       ),
     );
@@ -82,16 +82,23 @@ export async function runs(main, reload, id) {
     api(`/runs/${id}/traces`),
     api(`/runs/${id}/rankings`),
   ]);
+  if (["queued", "running"].includes(run.status))
+    main.setAttribute("data-poll-run", "");
   main.append(
     title(
       "Workflow review",
-      `Run ${id.slice(0, 8)} · ${run.stage}`,
+      el(
+        "span",
+        { class: "run-meta" },
+        "Run " + id.slice(0, 8),
+        badge(run.status),
+        run.stage !== run.status ? run.stage.replaceAll("_", " ") : null,
+      ),
       button("Refresh", reload, true),
     ),
     el(
       "div",
       { class: "actions" },
-      badge(run.status),
       run.error_code ? el("span", { class: "error" }, run.error_code) : null,
       run.status === "failed"
         ? button("Retry run", async () => {

@@ -12,24 +12,31 @@
     <a class="skip" href="#main">Skip to content</a>
     <div id="shell">
       <aside>
-        <a class="brand" href="#dashboard"
-          ><span class="brand-mark">m</span>meridian<span class="brand-dot"
-            >.</span
-          ></a
-        >
-        <p class="workspace-label">RECRUITMENT WORKSPACE</p>
-        <nav aria-label="Primary navigation" id="navigation"></nav>
-        <div class="sidebar-note">
-          <span class="status-dot"></span>Human judgment, supported.
-          <p>Evidence informs every recommendation. You make the decision.</p>
+        <div class="brand-row">
+          <a class="brand" href="#dashboard"
+            ><span class="brand-mark">m</span>meridian<span class="brand-dot"
+              >.</span
+            ></a
+          >
+          <button
+            id="menu-toggle"
+            aria-controls="sidebar-content"
+            aria-expanded="false"
+            hidden
+          >
+            Menu
+          </button>
         </div>
-        <div id="account"></div>
+        <div id="sidebar-content">
+          <nav aria-label="Primary navigation" id="navigation"></nav>
+          <div id="account"></div>
+        </div>
       </aside>
       <div class="workspace">
         <header>
           <span class="breadcrumb"
             >Workspace <span>/</span> <span id="page-name">Overview</span></span
-          ><span class="header-tag">LOCAL WORKSPACE</span>
+          >
         </header>
         <main id="main" tabindex="-1"></main>
         <footer>

@@ -20,53 +20,95 @@ import { evaluation } from "./pages/evaluation.js";
 const main = document.querySelector("#main");
 let user,
   renderId = 0;
+import { icon } from "./icons.js";
 const links = [
-  ["dashboard", "â—«", "Overview"],
-  ["jobs", "â–¤", "Jobs"],
-  ["resumes", "â™§", "Resumes"],
-  ["runs", "âŒ˜", "Agent workflows"],
-  ["approvals", "âœ“", "Human approvals"],
-  ["models", "â—‡", "Model registry"],
-  ["evaluation", "â–¥", "Evaluation"],
-  ["privacy", "âŠ™", "Audit & privacy"],
+  ["dashboard", "Overview"],
+  ["jobs", "Jobs"],
+  ["resumes", "Resumes"],
+  ["runs", "Agent workflows"],
+  ["approvals", "Human approvals"],
+  ["models", "Model registry"],
+  ["evaluation", "Evaluation"],
+  ["privacy", "Audit & privacy"],
 ];
+const toggle = document.querySelector("#menu-toggle");
+const sidebar = document.querySelector("aside");
+function setMenu(open) {
+  sidebar.classList.toggle("open", open);
+  toggle.setAttribute("aria-expanded", String(open));
+  toggle.replaceChildren(
+    icon(open ? "close" : "menu"),
+    open ? "Close" : "Menu",
+  );
+}
+toggle.onclick = () => setMenu(!sidebar.classList.contains("open"));
+sidebar.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && sidebar.classList.contains("open")) {
+    setMenu(false);
+    toggle.focus();
+  }
+});
+sidebar.addEventListener("click", (event) => {
+  if (event.target.closest("a") && sidebar.classList.contains("open")) {
+    setMenu(false);
+    main.focus();
+  }
+});
 document.querySelector("#close-dialog").onclick = () =>
   document.querySelector("dialog").close();
 function navigation() {
-  document
-    .querySelector("#navigation")
-    .replaceChildren(
-      ...links.map(([id, icon, label]) =>
-        el(
-          "a",
-          {
-            href: `#${id}`,
-            class:
-              (location.hash.slice(1).split("/")[0] || "dashboard") === id
-                ? "active"
-                : "",
-          },
-          el("span", { class: "nav-symbol", "aria-hidden": "true" }, icon),
-          label,
-        ),
-      ),
-    );
-  document.querySelector("#account").replaceChildren(
-    el("strong", {}, user.email),
-    el("p", { class: "muted" }, user.role),
-    button(
-      "Sign out",
+  const nav = document.querySelector("#navigation");
+  if (!nav.childElementCount) {
+    toggle.hidden = false;
+    setMenu(false);
+    for (const [id, label] of links) {
+      if (id === "models") nav.append(el("hr"));
+      nav.append(el("a", { href: "#" + id }, icon(id), label));
+    }
+    const signOut = button(
+      icon("logout"),
       async () => {
-        await api("/auth/logout", { method: "POST" });
-        user = null;
-        setCsrf(null);
-        login();
+        try {
+          await api("/auth/logout", { method: "POST" });
+          user = null;
+          setCsrf(null);
+          login();
+        } catch (e) {
+          notify(e.message);
+        }
       },
       true,
-    ),
-  );
+    );
+    signOut.setAttribute("aria-label", "Sign out");
+    signOut.title = "Sign out";
+    document
+      .querySelector("#account")
+      .replaceChildren(
+        el(
+          "span",
+          { class: "avatar", "aria-hidden": "true" },
+          user.email[0].toUpperCase(),
+        ),
+        el(
+          "div",
+          { class: "identity" },
+          el("strong", { title: user.email }, user.email),
+          el("span", {}, user.role),
+        ),
+        signOut,
+      );
+  }
+  const current = location.hash.split("/")[0] || "#dashboard";
+  for (const link of nav.querySelectorAll("a")) {
+    if (link.hash === current) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
 }
 function login() {
+  toggle.hidden = true;
+  setMenu(false);
+  document.querySelector("#page-name").textContent = "Sign in";
+
   main.replaceChildren(
     el(
       "div",
@@ -211,13 +253,13 @@ async function models(parent) {
         el(
           "p",
           { class: "muted" },
-          `${m.task} Â· ${m.runtime} Â· ${m.version}`,
+          `${m.task} \u00b7 ${m.runtime} \u00b7 ${m.version}`,
         ),
         el("p", {}, m.limitations),
         el(
           "p",
           { class: "muted" },
-          `Measured latency: ${m.measured_latency_ms ?? "Not measured"} Â· Cost: ${m.cost ?? "Not measured"}`,
+          `Measured latency: ${m.measured_latency_ms ?? "Not measured"} \u00b7 Cost: ${m.cost ?? "Not measured"}`,
         ),
       ),
     ),
@@ -246,7 +288,7 @@ async function privacy(parent) {
               t.entity_id.slice(0, 8),
               badge(t.status),
               t.attempts,
-              t.error_code ?? "â€”",
+              t.error_code ?? "\u2014",
             ]),
           )
         : empty(
@@ -278,9 +320,9 @@ async function render() {
   navigation();
   const [page = "dashboard", id] = location.hash.slice(1).split("/");
   document.querySelector("#page-name").textContent =
-    links.find((l) => l[0] === page)?.[2] ?? "Overview";
+    links.find((l) => l[0] === page)?.[1] ?? "Overview";
   main.replaceChildren(
-    el("div", { class: "loading", role: "status" }, "Loading workspaceâ€¦"),
+    el("div", { class: "loading", role: "status" }, "Loading workspace..."),
   );
   const content = el("div");
   try {
@@ -314,5 +356,11 @@ try {
   login();
 }
 setInterval(() => {
-  if (user && location.hash.startsWith("#runs/")) render();
+  if (
+    user &&
+    main.querySelector("[data-poll-run]") &&
+    !document.querySelector("dialog[open]") &&
+    !document.hidden
+  )
+    render();
 }, 10000);

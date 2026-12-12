@@ -80,7 +80,6 @@ export function title(name, description, action) {
     el(
       "div",
       {},
-      el("div", { class: "eyebrow" }, "YOUR RECRUITMENT WORKSPACE"),
       el("h1", {}, name),
       el("p", { class: "intro" }, description),
     ),
