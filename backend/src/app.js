@@ -17,6 +17,18 @@ import swaggerUi from "swagger-ui-express";
 import { openapi } from "./routes/openapi.js";
 export function createApp({ pool, config, logger = pino({ level: "info" }) }) {
   const app = express();
+  const configured = new URL(config.APP_ORIGIN);
+  const origins = new Set([configured.origin]);
+  if (
+    ["http:", "https:"].includes(configured.protocol) &&
+    ["127.0.0.1", "localhost", "[::1]"].includes(configured.hostname)
+  ) {
+    for (const hostname of ["127.0.0.1", "localhost", "[::1]"]) {
+      const alias = new URL(configured);
+      alias.hostname = hostname;
+      origins.add(alias.origin);
+    }
+  }
   app.disable("x-powered-by");
   app.use(helmet());
   app.use((req, res, next) => {
@@ -39,9 +51,9 @@ export function createApp({ pool, config, logger = pino({ level: "info" }) }) {
     res.set("Cache-Control", "no-store");
     if (
       !["GET", "HEAD", "OPTIONS"].includes(req.method) &&
-      req.get("origin") !== config.APP_ORIGIN
+      !origins.has(req.get("origin"))
     )
-      throw new HttpError(403, "ORIGIN", "Request origin is not allowed");
+      throw new HttpError(403, "ORIGIN", `Open ${configured.origin} in your browser and try again.`);
     next();
   });
   app.get("/api/health", async (req, res) => {

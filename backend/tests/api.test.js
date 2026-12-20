@@ -95,6 +95,22 @@ describe.skipIf(!enabled)("real PostgreSQL API", () => {
     await pool.end();
   });
   const origin = "http://127.0.0.1:3000";
+  it("accepts localhost login and keeps the configured scheme and port", async () => {
+    const login = (source) =>
+      request(app)
+        .post("/api/v1/auth/login")
+        .set("Origin", source)
+        .send({ email: `recruiter-${suffix}@example.test`, password });
+    expect((await login("http://localhost:3000")).status).toBe(200);
+    for (const source of [
+      "http://localhost:3001",
+      "https://localhost:3000",
+      "http://localhost.example.com:3000",
+      "null",
+    ]) {
+      expect((await login(source)).body.error.code).toBe("ORIGIN");
+    }
+  });
   it("keeps the same CSRF token on reload without breaking another tab", async () => {
     const result = await agent.get("/api/v1/auth/me");
     expect(result.status).toBe(200);

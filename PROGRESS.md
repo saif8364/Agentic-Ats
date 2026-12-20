@@ -15,3 +15,6 @@ Applied migration 003. The dashboard supports creating or selecting a job, uploa
 ## Dashboard cleanup
 
 Applied migration 004 and exported the API schema. Overview supports searchable bulk deletion. Jobs, Rankings and Resumes support single-item deletion. Workspace checks, preview validation, withdrawal of pending proposals and retention of reviewed decisions are in place. Candidate erasure now removes affected runs and their checkpoints transactionally. File and vector cleanup still uses worker tasks. Legacy unscoped rankings are included on erasure.
+
+## Local sign-in on 2026-12-20
+Loopback origins can use localhost, IPv4 or IPv6 loopback with the configured scheme and port. Other origins remain restricted. Added browser startup guidance. Verified admin sign-in and sign-out on localhost and 127.0.0.1.

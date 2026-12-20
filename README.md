@@ -4,13 +4,15 @@ Open http://127.0.0.1:3000 and sign in with SEED_EMAIL and SEED_PASSWORD from yo
 
 ## Start the configured installation
 
-Run each command in its own terminal at the repository root, with PostgreSQL running. On Windows, use npm.cmd if PowerShell blocks npm.ps1.
+Run each command in its own terminal at the repository root, with PostgreSQL running. On Windows, use npm.cmd if PowerShell blocks npm.ps1. If you already have npm run dev running, skip npm start.
 
 ```sh
 npm run chroma
 npm run worker
 npm start
 ```
+
+Open http://localhost:3000 or http://127.0.0.1:3000 directly in the browser. Express serves both the dashboard and API. Avoid opening index.html from disk or a separate Live Server port. Stay on the same hostname after signing in because each hostname has its own session cookie. If you change PORT, update APP_ORIGIN to match and restart the server.
 
 Wait for the Chroma heartbeat before uploading. Use Ctrl+C in each terminal to stop the project processes. The service check probes all three dependencies and currently exits nonzero for missing Ollama. Default extraction uses local rules. Default embeddings and reranking use cached Transformers.js models. Ollama remains an unmet installation requirement from project.md.
 
