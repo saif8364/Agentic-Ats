@@ -18,3 +18,7 @@ Applied migration 004 and exported the API schema. Overview supports searchable 
 
 ## Local sign-in on 2026-12-20
 Loopback origins can use localhost, IPv4 or IPv6 loopback with the configured scheme and port. Other origins remain restricted. Added browser startup guidance. Verified admin sign-in and sign-out on localhost and 127.0.0.1.
+
+## Python edition on 2026-12-20
+
+Added agentic-ats-py per the separate Python request and three-page semester brief. The original application remains separate. The new FastAPI dashboard uses port 8100 and schema ats_py. It combines local document readers and OCR, ONNX encoders, Chroma retrieval, a six-stage LangGraph workflow, PostgreSQL checkpoints, approvals, reports, cleanup, retention and a benchmark. The private Python configuration reuses the existing database URL and initial seed credentials. The Python build needs no Ollama or model switcher. See agentic-ats-py/README.md, REPORT.md, REQUIREMENTS.md and the eight-minute synthetic demonstration. Outstanding items include genuine job queries, two independent human ratings, the significant uplift gate, score calibration, population-level fairness and actual team contribution records.

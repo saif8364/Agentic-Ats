@@ -1,0 +1,374 @@
+{
+  "parsing": {
+    "documents": 50,
+    "failure_rate": 0,
+    "macro_f1": 1.0,
+    "slice_f1": {
+      "pdf": 1.0,
+      "docx": 1.0,
+      "scan": 1.0
+    },
+    "errors": [],
+    "limitations": [
+      "English templates only. OCR confidence is not calibrated."
+    ]
+  },
+  "retrieval": {
+    "queries": [
+      "Backend engineer",
+      "Data analyst",
+      "Frontend developer",
+      "Java engineer",
+      "Cloud engineer"
+    ],
+    "scores": {
+      "Backend engineer": {
+        "bm25": {
+          "ndcg": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0
+        },
+        "dense": {
+          "ndcg": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0
+        },
+        "hybrid": {
+          "ndcg": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0
+        },
+        "rerank": {
+          "ndcg": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0
+        }
+      },
+      "Data analyst": {
+        "bm25": {
+          "ndcg": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0
+        },
+        "dense": {
+          "ndcg": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0
+        },
+        "hybrid": {
+          "ndcg": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0
+        },
+        "rerank": {
+          "ndcg": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0
+        }
+      },
+      "Frontend developer": {
+        "bm25": {
+          "ndcg": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0
+        },
+        "dense": {
+          "ndcg": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0
+        },
+        "hybrid": {
+          "ndcg": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0
+        },
+        "rerank": {
+          "ndcg": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0
+        }
+      },
+      "Java engineer": {
+        "bm25": {
+          "ndcg": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0
+        },
+        "dense": {
+          "ndcg": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0
+        },
+        "hybrid": {
+          "ndcg": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0
+        },
+        "rerank": {
+          "ndcg": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0
+        }
+      },
+      "Cloud engineer": {
+        "bm25": {
+          "ndcg": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0
+        },
+        "dense": {
+          "ndcg": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0
+        },
+        "hybrid": {
+          "ndcg": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0
+        },
+        "rerank": {
+          "ndcg": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0
+        }
+      }
+    },
+    "agreement": null,
+    "summary": {
+      "bm25": {
+        "recall": {
+          "mean": 1.0,
+          "lower": 1.0,
+          "upper": 1.0
+        },
+        "ndcg": {
+          "mean": 1.0,
+          "lower": 1.0,
+          "upper": 1.0
+        },
+        "mrr": {
+          "mean": 1.0,
+          "lower": 1.0,
+          "upper": 1.0
+        }
+      },
+      "dense": {
+        "recall": {
+          "mean": 1.0,
+          "lower": 1.0,
+          "upper": 1.0
+        },
+        "ndcg": {
+          "mean": 1.0,
+          "lower": 1.0,
+          "upper": 1.0
+        },
+        "mrr": {
+          "mean": 1.0,
+          "lower": 1.0,
+          "upper": 1.0
+        }
+      },
+      "hybrid": {
+        "recall": {
+          "mean": 1.0,
+          "lower": 1.0,
+          "upper": 1.0
+        },
+        "ndcg": {
+          "mean": 1.0,
+          "lower": 1.0,
+          "upper": 1.0
+        },
+        "mrr": {
+          "mean": 1.0,
+          "lower": 1.0,
+          "upper": 1.0
+        }
+      },
+      "rerank": {
+        "recall": {
+          "mean": 1.0,
+          "lower": 1.0,
+          "upper": 1.0
+        },
+        "ndcg": {
+          "mean": 1.0,
+          "lower": 1.0,
+          "upper": 1.0
+        },
+        "mrr": {
+          "mean": 1.0,
+          "lower": 1.0,
+          "upper": 1.0
+        }
+      }
+    },
+    "relative_ndcg_improvement_percent": 0.0,
+    "delta": {
+      "mean": 0.0,
+      "lower": 0.0,
+      "upper": 0.0
+    },
+    "significance": {
+      "p_value": 1.0,
+      "seed": 42
+    },
+    "target_met": false,
+    "limitations": [
+      "All 50 documents enter the pool. Recall@50 is therefore trivial.",
+      "Small template sets cannot establish real-world fairness or generalization."
+    ]
+  },
+  "performance": {
+    "latency": {
+      "document-v1": {
+        "count": 50,
+        "p50_ms": 47.44434999884106,
+        "p95_ms": 6063.771469994389
+      },
+      "all-MiniLM-L6-v2": {
+        "count": 55,
+        "p50_ms": 11.97150000371039,
+        "p95_ms": 30.597320012748224
+      },
+      "RapidOCR": {
+        "count": 5,
+        "p50_ms": 6094.076400011545,
+        "p95_ms": 8392.58637999883
+      },
+      "BM25-RRF": {
+        "count": 5,
+        "p50_ms": 4.945000022416934,
+        "p95_ms": 11.849119997350497
+      },
+      "ms-marco-MiniLM-L-6-v2": {
+        "count": 35,
+        "p50_ms": 123.32080001942813,
+        "p95_ms": 277.9982699896209
+      },
+      "criteria-v1": {
+        "count": 250,
+        "p50_ms": 0.23600000713486224,
+        "p95_ms": 0.5741199842304919
+      },
+      "ranking": {
+        "count": 5,
+        "p50_ms": 836.3947999896482,
+        "p95_ms": 2447.0731799898203
+      }
+    },
+    "api_cost_per_1000": 0,
+    "notes": "CPU inference. Ranking excludes parsing, HTTP and persistence. Evaluation uses exact normalized dot products."
+  },
+  "models": [
+    {
+      "id": "all-MiniLM-L6-v2",
+      "name": "all-MiniLM-L6-v2",
+      "task": "embedding",
+      "version": "cb5c87937e5faa00",
+      "training": "English sentence pairs",
+      "limitations": "Short English passages only",
+      "owner": "ATS maintainers",
+      "license": "Apache-2.0 upstream, verify conversion",
+      "runtime": "Local CPU",
+      "availability": "local",
+      "cost": "Local, no API fee",
+      "cost_per_1k_tokens": 0,
+      "p95_latency_ms": 30.6,
+      "measured_latency_ms": 30.6,
+      "dimensions": 384,
+      "evaluation": "/api/v1/evaluations/latest"
+    },
+    {
+      "id": "ms-marco-MiniLM-L-6-v2",
+      "name": "ms-marco-MiniLM-L-6-v2",
+      "task": "reranker",
+      "version": "190c42c350a5e3e4",
+      "training": "MS MARCO passages",
+      "limitations": "Web relevance, not a hiring probability",
+      "owner": "ATS maintainers",
+      "license": "Apache-2.0 upstream, verify conversion",
+      "runtime": "Local CPU",
+      "availability": "local",
+      "cost": "Local, no API fee",
+      "cost_per_1k_tokens": 0,
+      "p95_latency_ms": 278.0,
+      "measured_latency_ms": 278.0,
+      "dimensions": null,
+      "evaluation": "/api/v1/evaluations/latest"
+    },
+    {
+      "id": "RapidOCR",
+      "name": "RapidOCR",
+      "task": "OCR",
+      "version": "1.4.4",
+      "training": "Packaged PaddleOCR models",
+      "limitations": "Noisy scans can produce transcription errors",
+      "owner": "ATS maintainers",
+      "license": "Apache-2.0 upstream, verify conversion",
+      "runtime": "Local CPU",
+      "availability": "local",
+      "cost": "Local, no API fee",
+      "cost_per_1k_tokens": 0,
+      "p95_latency_ms": 8392.59,
+      "measured_latency_ms": 8392.59,
+      "dimensions": null,
+      "evaluation": "/api/v1/evaluations/latest"
+    },
+    {
+      "id": "criteria-v1",
+      "name": "criteria-v1",
+      "task": "extraction and rubric",
+      "version": "1.0",
+      "training": "Handwritten rules",
+      "limitations": "Lexical matches and explicit year claims only",
+      "owner": "ATS maintainers",
+      "license": "Project code",
+      "runtime": "Local CPU",
+      "availability": "local",
+      "cost": "Local, no API fee",
+      "cost_per_1k_tokens": 0,
+      "p95_latency_ms": 0.57,
+      "measured_latency_ms": 0.57,
+      "dimensions": null,
+      "evaluation": "/api/v1/evaluations/latest"
+    },
+    {
+      "id": "BM25-RRF",
+      "name": "BM25-RRF",
+      "task": "retrieval",
+      "version": "1.0",
+      "training": "No training",
+      "limitations": "Small corpora and rare terms affect ranks",
+      "owner": "ATS maintainers",
+      "license": "Project code",
+      "runtime": "Local CPU",
+      "availability": "local",
+      "cost": "Local, no API fee",
+      "cost_per_1k_tokens": 0,
+      "p95_latency_ms": 11.85,
+      "measured_latency_ms": 11.85,
+      "dimensions": null,
+      "evaluation": "/api/v1/evaluations/latest"
+    },
+    {
+      "id": "document-v1",
+      "name": "document-v1",
+      "task": "layout",
+      "version": "1.0",
+      "training": "No training",
+      "limitations": "DOCX uses paragraph and table order",
+      "owner": "ATS maintainers",
+      "license": "Project code",
+      "runtime": "Local CPU",
+      "availability": "local",
+      "cost": "Local, no API fee",
+      "cost_per_1k_tokens": 0,
+      "p95_latency_ms": 6063.77,
+      "measured_latency_ms": 6063.77,
+      "dimensions": null,
+      "evaluation": "/api/v1/evaluations/latest"
+    }
+  ]
+}
