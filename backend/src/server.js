@@ -7,7 +7,19 @@ await pool.query("SELECT 1");
 const server = createApp({ pool, config }).listen(
   config.PORT,
   config.HOST,
-  () => console.log(`ATS listening at ${config.APP_ORIGIN}`),
+  async (error) => {
+    if (!error) {
+      console.log(`ATS listening at ${config.APP_ORIGIN}`);
+      return;
+    }
+    console.error(
+      error.code === "EADDRINUSE"
+        ? `ATS could not start. Port ${config.PORT} is busy. Set PORT and APP_ORIGIN to the same free port in .env and restart.`
+        : `ATS could not listen on ${config.HOST}:${config.PORT} (${error.code}).`,
+    );
+    process.exitCode = 1;
+    await pool.end();
+  },
 );
 let closing = false;
 async function close() {

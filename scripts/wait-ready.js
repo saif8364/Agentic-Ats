@@ -1,6 +1,13 @@
+import { existsSync } from "node:fs";
 import { setTimeout as pause } from "node:timers/promises";
 const urls = process.argv.slice(2);
-if (!urls.length) urls.push("http://127.0.0.1:3000/api/health");
+if (!urls.length) {
+  if (existsSync(".env")) process.loadEnvFile();
+  urls.push(
+    new URL("/api/health", process.env.APP_ORIGIN ?? "http://127.0.0.1:3000")
+      .href,
+  );
+}
 for (const url of urls) {
   let ready = false;
   for (let i = 0; i < 60; i++) {

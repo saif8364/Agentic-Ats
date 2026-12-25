@@ -21,3 +21,5 @@ All 10 pytest cases passed, including interrupted graph recovery and local fallb
 
 The offline run parsed 50/50 synthetic files, including five OCR scans. Template skill F1 was 1.0. BM25, dense, RRF and final ranking all had nDCG@10 1.0 over five queries. Relative gain was zero and paired p was 1.0. The significant ten percent target failed. Ranking p95 was 2447 ms excluding ingestion, HTTP and persistence. The local narration video was verified as 480 seconds long with H.264 and AAC streams and 20 screen captures. No independent relevance labels or human contributions were claimed.
 The source ZIP was extracted to a fresh directory and all 10 tests passed again in a new Python 3.12 environment using the local uv cache, checksum-verified sibling model cache and existing PostgreSQL and Chroma services. A clean machine and remote model downloads remain unverified.
+
+On 2026-12-25, 13 Vitest API tests and the Playwright mobile login check passed. Verified readiness on port 3100, live administrator login and dashboard HTTP 200, logout 204, and duplicate start exit 1 with an explicit busy-port error.

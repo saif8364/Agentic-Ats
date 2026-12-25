@@ -22,3 +22,6 @@ Loopback origins can use localhost, IPv4 or IPv6 loopback with the configured sc
 ## Python edition on 2026-12-20
 
 Added agentic-ats-py per the separate Python request and three-page semester brief. The original application remains separate. The new FastAPI dashboard uses port 8100 and schema ats_py. It combines local document readers and OCR, ONNX encoders, Chroma retrieval, a six-stage LangGraph workflow, PostgreSQL checkpoints, approvals, reports, cleanup, retention and a benchmark. The private Python configuration reuses the existing database URL and initial seed credentials. The Python build needs no Ollama or model switcher. See agentic-ats-py/README.md, REPORT.md, REQUIREMENTS.md and the eight-minute synthetic demonstration. Outstanding items include genuine job queries, two independent human ratings, the significant uplift gate, score calibration, population-level fairness and actual team contribution records.
+
+## Express startup on 2026-12-25
+Voltius was listening on 127.0.0.1 port 3000. Configured the private ATS environment for 3100. The Express 5 listen callback now reports binding errors with a nonzero exit. Readiness and browser checks follow APP_ORIGIN.

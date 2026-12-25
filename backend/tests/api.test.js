@@ -24,7 +24,11 @@ describe.skipIf(!enabled)("real PostgreSQL API", () => {
   const suffix = randomUUID();
   const password = "test-password-strong-42";
   beforeAll(async () => {
-    const config = readConfig({ ...process.env, NODE_ENV: "test" });
+    const config = readConfig({
+      ...process.env,
+      NODE_ENV: "test",
+      APP_ORIGIN: origin,
+    });
     pool = createPool(config.DATABASE_URL);
     app = createApp({ pool, config });
     workspace = (

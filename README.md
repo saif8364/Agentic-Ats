@@ -1,6 +1,6 @@
 # Meridian ATS
 
-Open http://127.0.0.1:3000 and sign in with SEED_EMAIL and SEED_PASSWORD from your private .env. The existing installation has a provisioned administrator. Keep that file out of Git. Use synthetic resumes until the privacy and evaluation gates in docs/RUBRIC_COMPLIANCE.md are addressed.
+Open the URL printed after “ATS listening” and sign in with SEED_EMAIL and SEED_PASSWORD from your private .env. The local installation uses http://127.0.0.1:3100 because another application occupied port 3000. Keep .env out of Git. Use synthetic resumes until the privacy and evaluation gates in docs/RUBRIC_COMPLIANCE.md are addressed.
 
 ## Start the configured installation
 
@@ -12,7 +12,7 @@ npm run worker
 npm start
 ```
 
-Open http://localhost:3000 or http://127.0.0.1:3000 directly in the browser. Express serves both the dashboard and API. Avoid opening index.html from disk or a separate Live Server port. Stay on the same hostname after signing in because each hostname has its own session cookie. If you change PORT, update APP_ORIGIN to match and restart the server.
+Express serves both the dashboard and API. Avoid opening index.html from disk or a separate Live Server port. Stay on the same hostname after signing in because each hostname has its own session cookie. If a port is busy, check for an existing ATS instance with `node scripts/wait-ready.js`. To use another port, update PORT and APP_ORIGIN together in .env and restart the server.
 
 Wait for the Chroma heartbeat before uploading. Use Ctrl+C in each terminal to stop the project processes. The service check probes all three dependencies and currently exits nonzero for missing Ollama. Default extraction uses local rules. Default embeddings and reranking use cached Transformers.js models. Ollama remains an unmet installation requirement from project.md.
 
